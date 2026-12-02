@@ -122,7 +122,7 @@ in `.form-status`), `.drone-canvas` (in `.drone-stage`, dazu Klasse `is-live`), 
   Bei **jeder** Änderung, die live geht, `N` in **allen vier** HTML-Dateien (`index.html`,
   `fotografie/`, `impressum/`, `datenschutz/`) um 0.1 erhöhen — auch bei reinen HTML-Änderungen, damit
   der sichtbare Marker mitwandert und Betreiber + Claude denselben Stand ablesen.
-  **Aktuell `N=4.2` (V4.2 / `v=4.2`).**
+  **Aktuell `N=4.3` (V4.3 / `v=4.3`).**
 - Kommentare & Commit-/PR-Sprache: **Deutsch** (wie im bestehenden Code).
 - Neue Videos: echte 11-stellige YouTube-ID in `data-yt` eintragen, `DEINE_YOUTUBE_ID` ersetzen.
 
@@ -489,7 +489,11 @@ Erledigtes aus „Offene Punkte" streichen, neuen Eintrag in „Historie" (oben 
 Reine Doku-Änderungen an dieser Datei brauchen **keinen** Versions-Bump (der Footer-Marker betrifft
 nur die sichtbare Seite).
 
-### Aktueller Stand (Stand 2026-11-14)
+### Aktueller Stand (Stand 2026-12-02)
+- **V4.3 (2026-12-02):** Neue Kurzbeschreibung der Startseite (`meta description` und
+  `og:description` gleich) und neue Zusammenfassung in `llms.txt` Zeile 3. „selbst gedreht und
+  geschnitten“ ist aus allen Meta-, OG- und Schema-Daten raus (Google übernahm es wörtlich in die
+  KI-Übersicht). „für Betriebe“ ist erlaubt, weil keine Leistung angeboten wird.
 - **V4.2 (2026-11-14):** Startseiten-Galerie zeigt je nach Breite so viele der 16 Fotos, dass die
   Reihen voll sind (feste Reihenfolge, kein Zufall). Unterseite: Reihen gleichmäßig verteilt, keine
   Lücken mehr. Details unter „Code-Notizen“, Galerie-Reihen.
@@ -515,7 +519,7 @@ nur die sichtbare Seite).
   Scroll-Fortschritt (Desktop), Klappe im Kontaktformular, neue Szene 03 Drohne mit 3D-Modell.
   Details unter „Code-Notizen" und „3D-Drohne". Sicherungspunkt vor dem Umbau: Git-Tag
   `vor-animationen` (auf `5501cac`, auch auf GitHub).
-- **Live-Version:** **V4.2** (`v=4.2`, s. o.). **Versionsschema seit V3.0:
+- **Live-Version:** **V4.3** (`v=4.3`, s. o.). **Versionsschema seit V3.0:
   Schritte von 0.1** (V2.9 → V3.0 → V3.1 …), s. „Konventionen". (Ablauf: … → V2.9 =
   E-Mail-Live-Prüfung → V3.0 = Texte + Pflichtfeld Nachricht → V3.1 = Szenenkopf einzeilig →
   V3.2 = Papierton fast weiß → V3.3 = Untertitel aus → V3.4 = Projekte-Szene ausgebaut →
@@ -523,7 +527,8 @@ nur die sichtbare Seite).
   Drohne am Handy, Abheben, Showreel klein, Slug-Tageszeit, Zählwerk, Klappe, Großansicht →
   V3.7 = Klappe zurück auf V3.5, anime.js selbst gehostet → V3.8 = Propeller-Unschärfe,
   Zählwerk langsamer → V3.9 = Standgas, schnell nur beim Abheben → V4.0 = Sucher-Overlay weg →
-  V4.1 = lokale SEO, Unterseite Fotografie → V4.2 = Galerie-Reihen immer voll.)
+  V4.1 = lokale SEO, Unterseite Fotografie → V4.2 = Galerie-Reihen immer voll →
+  V4.3 = neue Kurzbeschreibung Startseite.)
 - **⚠️ Projekte-Szene ist ausgebaut (seit V3.4, Datenschutz):** Die zwei Kurzfilme („Was kommt
   danach?" / Postcard-Challenge und ALLEIN) sind **nicht** auf der Seite, solange die
   Datenschutzvereinbarungen mit den beteiligten Personen nicht unterschrieben sind. Der komplette
@@ -691,6 +696,16 @@ nur die sichtbare Seite).
   Playwright (kein `lavfi`, kein H.264-Decode/libvpx-Encode) → für Kompression/WebM/Poster **unbrauchbar**.
 
 ### Historie (neueste oben)
+- **2026-12-02 — Kurzbeschreibung der Startseite (V4.3):** Betreiber: Google übernahm „Kurzfilme,
+  Fotos und Drohnenaufnahmen, alles selbst gedreht und geschnitten“ wörtlich in die KI-Übersicht.
+  `index.html`: `meta description` und `og:description` jetzt beide „Oskar Knapp, Videograf und
+  Fotograf aus Loosdorf bei Melk. Drohnenaufnahmen, Fotos, Imagefilme und Reels für Betriebe aus dem
+  Mostviertel.“ (eine `twitter:description` gibt es nicht, nur `twitter:card`). `llms.txt` Zeile 3
+  neu, Rest unverändert. Suche nach „selbst gedreht“/„geschnitten“ in allen vier HTML-Dateien und
+  `llms.txt`: nur diese drei Stellen, im Schema.org nichts. Grenze laut Betreiber: „für Betriebe“
+  ist erlaubt, weil keine Leistung angeboten wird. Keine Preise, kein „anfragen“/„buchen“, keine
+  Leistungsliste. Title, sichtbarer Text, Unterseite Fotografie und Person-Schema unverändert.
+  Version 4.2 → 4.3.
 - **2026-11-14 — Galerie-Reihen immer voll (V4.2):** Betreiber: Auf der Startseite stand je nach
   Breite ein Foto allein in der letzten Reihe. Auf Rückfrage entschieden: Anzahl passt sich der
   Breite an, Auswahl aus allen 16 Fotos, aber **nicht zufällig**, auch nicht täglich wechselnd.
