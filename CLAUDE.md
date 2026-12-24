@@ -502,7 +502,7 @@ nur die sichtbare Seite).
 - **V5.3 (2026-12-25): blasse Striche unter den Kontaktlinks (Safari am Mac).** Vermutete Ursache: Beim
   Einblenden (`[data-animate]`, 32 px von unten) lässt Safari Reste der roten Unterstreichung stehen. Die
   Elemente laufen jetzt während der Animation auf einer eigenen Ebene (`will-change`), danach werden
-  `transform` und `will-change` entfernt. In der Sandbox gibt es kein Safari, Bestätigung kommt vom Betreiber.
+  `transform` und `will-change` entfernt. Vom Betreiber in Safari bestätigt: Striche sind weg.
 - **V5.2 (2026-12-25): Instagram-Icon korrigiert.** Punkt, Ring und Strichstärke haben jetzt die Verhältnisse
   des Originals (Punkt weiter innen und größer).
 - **V5.1 (2026-12-25): Icon-Buttons ohne Rahmen (Wunsch des Betreibers).** Am Handy nur noch die roten Icons,
