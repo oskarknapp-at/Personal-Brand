@@ -122,7 +122,8 @@ in `.form-status`), `.drone-canvas` (in `.drone-stage`, dazu Klasse `is-live`), 
   Bei **jeder** Änderung, die live geht, `N` in **allen vier** HTML-Dateien (`index.html`,
   `fotografie/`, `impressum/`, `datenschutz/`) um 0.1 erhöhen — auch bei reinen HTML-Änderungen, damit
   der sichtbare Marker mitwandert und Betreiber + Claude denselben Stand ablesen.
-  **Aktuell `N=4.3` (V4.3 / `v=4.3`).**
+  **Aktuell `N=4.4` (V4.4 / `v=4.4`).** Seit V4.4 sind es **fünf** HTML-Dateien, dazu
+  `projekte/aurum-poechlarn/index.html`.
 - Kommentare & Commit-/PR-Sprache: **Deutsch** (wie im bestehenden Code).
 - Neue Videos: echte 11-stellige YouTube-ID in `data-yt` eintragen, `DEINE_YOUTUBE_ID` ersetzen.
 
@@ -395,6 +396,14 @@ Begründungen hier. Ergänzen, wenn eine Entscheidung sonst nur aus dem Code ers
   Alle Fotos bleiben, die Aufteilung auf Reihen kommt aus einer kleinen dynamischen Programmierung,
   die Σ (Reihenhöhe − Zielhöhe)² minimiert. Jede Reihe ist voll breit, kein Foto steht allein in
   einer kurzen letzten Reihe. Reihenhöhe höchstens doppelte Zielhöhe.
+- **Projekt-Teaser:** Das Bild auf der Startseite wird **nicht beschnitten** (Betreiber: der Teller muss ganz zu sehen sein).
+- **Projekt-Unterseiten (seit V4.4):** Eine Seite pro Projekt unter `projekte/<name>/`, Szenen mit
+  `.scene--case`, Bausteine `.case-*` in `style.css`. Bilder in `assets/<projekt>/` nach der
+  Galerie-Pipeline, Titelbild zusätzlich in 2000 px. Reels sind **selbst gehostet** (`<video controls
+  preload="none">`, 720×1280, kein YouTube, kein Instagram-Embed, daher keine Einwilligung nötig),
+  die End-Card mit Öffnungszeiten ist weggeschnitten. Die Fotos vom Dreh mit Oskar im Bild haben
+  bewusst kein ImageObject mit Urhebervermerk. **Kein Gewerbe:** beschreiben, was gemacht wurde, nichts
+  anbieten. Die Essensfotos stehen in zwei Rastern, sonst wären sie am Desktop eine einzige kleine Reihe.
 - **Showreel-`VideoObject`:** `contentUrl` ist die Datei im Repo, `thumbnailUrl` das Standbild
   `assets/showreel-poster.jpg` (erstes Bild, `ffmpeg -i assets/show_reel.mp4 -frames:v 1
   -map_metadata -1 -q:v 3`), `uploadDate` ist der erste Commit der Datei
@@ -489,7 +498,12 @@ Erledigtes aus „Offene Punkte" streichen, neuen Eintrag in „Historie" (oben 
 Reine Doku-Änderungen an dieser Datei brauchen **keinen** Versions-Bump (der Footer-Marker betrifft
 nur die sichtbare Seite).
 
-### Aktueller Stand (Stand 2026-12-02)
+### Aktueller Stand (Stand 2026-12-24)
+- **V4.4 (2026-12-24): Projekte-Bereich mit Aurum Pöchlarn.** Neue Szene 02 Projekte auf der
+  Startseite (`.project--feature`, ein großer Eintrag mit Knopf „ZUM PROJEKT“) und Unterseite
+  `projekte/aurum-poechlarn/`. Szenen jetzt: 01 Hero, 02 Projekte, 03 Fotos, 04 Drohne, 05 About,
+  06 Kontakt. Nav-Link `PROJEKTE` in Startseite, Fotografie und Unterseite. Die beiden Kurzfilme
+  bleiben weiter ausgebaut (Block 6). Details unter „Code-Notizen“, Projekt-Unterseiten.
 - **V4.3 (2026-12-02):** Neue Kurzbeschreibung der Startseite (`meta description` und
   `og:description` gleich) und neue Zusammenfassung in `llms.txt` Zeile 3. „selbst gedreht und
   geschnitten“ ist aus allen Meta-, OG- und Schema-Daten raus (Google übernahm es wörtlich in die
@@ -519,7 +533,7 @@ nur die sichtbare Seite).
   Scroll-Fortschritt (Desktop), Klappe im Kontaktformular, neue Szene 03 Drohne mit 3D-Modell.
   Details unter „Code-Notizen" und „3D-Drohne". Sicherungspunkt vor dem Umbau: Git-Tag
   `vor-animationen` (auf `5501cac`, auch auf GitHub).
-- **Live-Version:** **V4.3** (`v=4.3`, s. o.). **Versionsschema seit V3.0:
+- **Live-Version:** **V4.4** (`v=4.4`, s. o.). **Versionsschema seit V3.0:
   Schritte von 0.1** (V2.9 → V3.0 → V3.1 …), s. „Konventionen". (Ablauf: … → V2.9 =
   E-Mail-Live-Prüfung → V3.0 = Texte + Pflichtfeld Nachricht → V3.1 = Szenenkopf einzeilig →
   V3.2 = Papierton fast weiß → V3.3 = Untertitel aus → V3.4 = Projekte-Szene ausgebaut →
@@ -528,7 +542,7 @@ nur die sichtbare Seite).
   V3.7 = Klappe zurück auf V3.5, anime.js selbst gehostet → V3.8 = Propeller-Unschärfe,
   Zählwerk langsamer → V3.9 = Standgas, schnell nur beim Abheben → V4.0 = Sucher-Overlay weg →
   V4.1 = lokale SEO, Unterseite Fotografie → V4.2 = Galerie-Reihen immer voll →
-  V4.3 = neue Kurzbeschreibung Startseite.)
+  V4.3 = neue Kurzbeschreibung Startseite → V4.4 = Projekte-Bereich mit Aurum Pöchlarn.)
 - **⚠️ Projekte-Szene ist ausgebaut (seit V3.4, Datenschutz):** Die zwei Kurzfilme („Was kommt
   danach?" / Postcard-Challenge und ALLEIN) sind **nicht** auf der Seite, solange die
   Datenschutzvereinbarungen mit den beteiligten Personen nicht unterschrieben sind. Der komplette
@@ -607,6 +621,8 @@ nur die sichtbare Seite).
   (s. o.). Das frühere `<img fetchpriority="high">` gibt es dort nicht mehr.
 
 ### Offene Punkte (TODO)
+- **Aurum:** Reels „Gemüse“ (ab 3.1.2027) und „Ein Teller entsteht“ (ab 10.1.2027) ergänzen, sobald
+  sie auf Instagram online sind. Vorher nicht ins Repo legen, es ist öffentlich.
 - **Nach V4.1 (Betreiber, außerhalb des Codes):** In der Search Console `https://okmedia.at/` und
   `https://okmedia.at/fotografie/` per URL-Prüfung zur Indexierung einreichen, Sitemap neu
   einreichen, Rich-Results-Test und Schema-Validator auf beiden URLs laufen lassen.
@@ -696,6 +712,12 @@ nur die sichtbare Seite).
   Playwright (kein `lavfi`, kein H.264-Decode/libvpx-Encode) → für Kompression/WebM/Poster **unbrauchbar**.
 
 ### Historie (neueste oben)
+- **2026-12-24 — Projekte-Bereich und Aurum Pöchlarn (V4.4):** Betreiberwunsch: Teaser auf der
+  Startseite gleich nach dem Showreel plus eigene Unterseite, erster Eintrag eines wachsenden
+  Bereichs. 17 Fotos, Schweinebauch-Reel, Bericht zur Vorgehensweise, Zitat und Logo (Freigabe laut
+  Betreiber vom Restaurant zugesagt). Sitemap, `llms.txt`, JSON-LD (Article, BreadcrumbList,
+  VideoObject, ImageObjects) und `og-aurum-poechlarn.jpg` ergänzt. Geprüft bei 320, 390 und 1440 px,
+  mit und ohne Bewegung, ohne JS, Großansicht. Version 4.3 → 4.4.
 - **2026-12-02 — Kurzbeschreibung der Startseite (V4.3):** Betreiber: Google übernahm „Kurzfilme,
   Fotos und Drohnenaufnahmen, alles selbst gedreht und geschnitten“ wörtlich in die KI-Übersicht.
   `index.html`: `meta description` und `og:description` jetzt beide „Oskar Knapp, Videograf und

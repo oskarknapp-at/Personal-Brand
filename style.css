@@ -543,6 +543,117 @@ body.menu-open { overflow: hidden; }
   font-size: 0.95rem;
 }
 
+.project--feature .project-info {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem 2vw;
+  margin-top: 1.6rem;
+}
+
+.project--feature .project-title {
+  grid-column: 1 / 7;
+  font-size: clamp(1.7rem, 4.4vw, 3.4rem);
+  line-height: 1;
+}
+
+.project--feature .project-title + div { grid-column: 7 / 13; }
+.project--feature .project-meta { margin-top: 0; }
+.project--feature .project-desc { font-size: 1.0625rem; }
+
+.project-link {
+  display: block;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.project-link img {
+  width: 100%;
+  height: auto;
+  transition: transform 400ms ease-out;
+}
+
+.project-link:hover img { transform: scale(1.02); }
+
+.case-wide { margin: 0 0 clamp(2rem, 5vh, 3.5rem); }
+
+.case-wide img {
+  width: 100%;
+  height: auto;
+}
+
+.case-lead {
+  margin: 0;
+  max-width: 30ch;
+  font-size: clamp(1.4rem, 3.4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.case-text {
+  margin: 0 0 clamp(2rem, 5vh, 3.5rem);
+  max-width: 60ch;
+  font-size: clamp(1.0625rem, 1.5vw, 1.2rem);
+}
+
+.case-text p { margin: 0 0 1.1em; }
+.case-text p:last-child { margin-bottom: 0; }
+
+.scene--case .scene-title--group { margin-bottom: clamp(1.5rem, 4vh, 2.5rem); }
+
+.scene--case .gallery-grid + .gallery-grid { margin-top: clamp(0.4rem, 1vw, 0.7rem); }
+
+.case-reel {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2rem 2vw;
+  align-items: center;
+  margin: 0 0 clamp(2rem, 5vh, 3.5rem);
+}
+
+.case-video {
+  grid-column: 2 / 6;
+  margin: 0;
+}
+
+.case-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  background: #181714;
+}
+
+.case-reel-text {
+  grid-column: 7 / 13;
+  max-width: 46ch;
+  font-size: clamp(1.0625rem, 1.5vw, 1.2rem);
+}
+
+.case-reel-text .project-title {
+  margin-bottom: 1.2rem;
+  line-height: 1.05;
+}
+
+.case-quote { margin: clamp(2.5rem, 7vh, 4.5rem) 0; }
+
+.case-quote p {
+  margin: 0 0 1.6rem;
+  max-width: 18ch;
+  font-size: clamp(2rem, 6vw, 4.6rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.case-quote footer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  line-height: 1.5;
+}
+
+.case-quote footer img { width: 4rem; }
+
 .gallery-grid {
   columns: clamp(220px, 24vw, 300px);
   column-gap: clamp(0.4rem, 1vw, 0.7rem);
@@ -1342,6 +1453,17 @@ html.is-locked { overflow: hidden; }
   .hero-name { margin-bottom: 0.15em; }
 
   .projects { grid-template-columns: 1fr; }
+
+  .project--feature .project-title,
+  .project--feature .project-title + div { grid-column: 1 / -1; }
+
+  .case-video {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 20rem;
+  }
+
+  .case-reel-text { grid-column: 1 / -1; }
 
   .drone-grid { margin-top: -2.5rem; }
 

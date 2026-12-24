@@ -509,9 +509,9 @@
 
   <link rel="preload" href="assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="style.css?v=4.3">
+  <link rel="stylesheet" href="style.css?v=4.4">
 
-  <script type="module" src="main.js?v=4.3"></script>
+  <script type="module" src="main.js?v=4.4"></script>
 </head>
 <body>
 
@@ -526,6 +526,7 @@
       <span></span>
     </button>
     <nav id="site-menu" aria-label="Hauptnavigation">
+      <a href="#projekte">PROJEKTE</a>
       <a href="#fotos">FOTOS</a>
       <a href="#drohne">DROHNE</a>
       <a href="#about">ABOUT</a>
@@ -559,12 +560,40 @@
       <p class="hero-statement statement">Ich bin Oskar. <span data-age>16</span>, Videograf aus Loosdorf.</p>
       <p class="hero-sub">Ich filme und fotografiere im Mostviertel. Echte Projekte statt Theorie.</p>
 
-      <a class="scroll-hint" href="#fotos">SCROLLEN <span aria-hidden="true">&darr;</span></a>
+      <a class="scroll-hint" href="#projekte">SCROLLEN <span aria-hidden="true">&darr;</span></a>
+    </section>
+
+    <section id="projekte" class="scene scene--projekte">
+      <div class="scene-head" data-animate>
+        <span class="slug">SZENE 02 / EXT. SET / TAG</span>
+        <span class="tc" data-tc="00:01:23:04">TC&nbsp;00:01:23:04</span>
+      </div>
+      <h2 class="scene-title" data-split>PROJEKTE</h2>
+
+      <article class="project project--feature" data-animate>
+        <a class="project-link" href="projekte/aurum-poechlarn/" aria-label="Zum Projekt Aurum Pöchlarn" tabindex="-1">
+          <picture>
+            <source type="image/webp"
+                    srcset="assets/aurum/ente-von-oben-aurum-poechlarn-480.webp 480w, assets/aurum/ente-von-oben-aurum-poechlarn-960.webp 960w, assets/aurum/ente-von-oben-aurum-poechlarn-1500.webp 1500w, assets/aurum/ente-von-oben-aurum-poechlarn-2000.webp 2000w"
+                    sizes="(max-width: 800px) 92vw, 80vw">
+            <img src="assets/aurum/ente-von-oben-aurum-poechlarn.jpg" alt="Ente mit Senfkaviar und Kürbispüree von oben, Restaurant Aurum in Pöchlarn"
+                 loading="lazy" width="1500" height="1000">
+          </picture>
+        </a>
+        <div class="project-info">
+          <h3 class="project-title">AURUM PÖCHLARN</h3>
+          <div>
+            <p class="project-meta">RESTAURANT / FOTOS, REELS, DROHNE / 2026</p>
+            <p class="project-desc">Ein Ruhetag, eine Küche, fünf Teller. Ein Nachmittag mit Daniel Peham im Restaurant am Stadtbad.</p>
+            <a class="gallery-more" href="projekte/aurum-poechlarn/">ZUM PROJEKT <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      </article>
     </section>
 
     <section id="fotos" class="scene scene--fotos">
       <div class="scene-head" data-animate>
-        <span class="slug">SZENE 02 / EXT. UNTERWEGS / TAG</span>
+        <span class="slug">SZENE 03 / EXT. UNTERWEGS / TAG</span>
         <span class="tc" data-tc="00:02:30:00">TC&nbsp;00:02:30:00</span>
       </div>
       <h2 class="scene-title" data-split>FOTOS</h2>
@@ -756,7 +785,7 @@
 
     <section id="drohne" class="scene scene--drone">
       <div class="scene-head" data-animate>
-        <span class="slug">SZENE 03 / EXT. LUFTRAUM / TAG</span>
+        <span class="slug">SZENE 04 / EXT. LUFTRAUM / TAG</span>
         <span class="tc" data-tc="00:03:05:10">TC&nbsp;00:03:05:10</span>
       </div>
       <h2 class="scene-title" data-split>DROHNE</h2>
@@ -806,7 +835,7 @@
 
     <section id="about" class="scene scene--about">
       <div class="scene-head" data-animate>
-        <span class="slug">SZENE 04 / INT. SCHNITT / NACHT</span>
+        <span class="slug">SZENE 05 / INT. SCHNITT / NACHT</span>
         <span class="tc" data-tc="00:03:41:16">TC&nbsp;00:03:41:16</span>
       </div>
       <h2 class="scene-title" data-split>ABOUT</h2>
@@ -832,7 +861,7 @@
 
     <section id="kontakt" class="scene scene--contact">
       <div class="scene-head" data-animate>
-        <span class="slug">SZENE 05 / INT. POSTFACH / NACHT</span>
+        <span class="slug">SZENE 06 / INT. POSTFACH / NACHT</span>
         <span class="tc" data-tc="00:08:47:12">TC&nbsp;00:08:47:12</span>
       </div>
       <h2 class="scene-title" data-split>KONTAKT</h2>
@@ -897,7 +926,7 @@
       <a href="impressum/">IMPRESSUM</a>
       <a href="datenschutz/">DATENSCHUTZ</a>
     </span>
-    <span>SCHNITT: ENDE / V4.3</span>
+    <span>SCHNITT: ENDE / V4.4</span>
   </footer>
 
 </body>
