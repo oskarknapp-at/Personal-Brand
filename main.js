@@ -623,6 +623,13 @@ function initMotion({ animate, createTimeline, onScroll, stagger, utils }) {
       duration: 550,
       ease: "outQuad",
       autoplay: reveal(el, "bottom-=8% top"),
+      onBegin: () => {
+        el.style.willChange = "transform, opacity";
+      },
+      onComplete: () => {
+        el.style.transform = "";
+        el.style.willChange = "";
+      },
     });
   });
 }
