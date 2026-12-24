@@ -1332,6 +1332,37 @@ html.is-locked { overflow: hidden; }
 .lightbox-next { right: 0.4rem; }
 
 @media (max-width: 800px) {
+  .site-footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem 1rem;
+    padding-top: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+
+  .footer-links {
+    grid-column: 1 / -1;
+    order: -1;
+    justify-content: space-between;
+    gap: 0 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-links a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .footer-name { display: contents; }
+  .footer-sep { display: none; }
+  .footer-version { white-space: nowrap; }
+
+  .footer-place {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+
   .scene-head {
     flex-wrap: nowrap;
     gap: 1rem;
