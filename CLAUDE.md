@@ -122,7 +122,7 @@ in `.form-status`), `.drone-canvas` (in `.drone-stage`, dazu Klasse `is-live`), 
   Bei **jeder** Änderung, die live geht, `N` in **allen vier** HTML-Dateien (`index.html`,
   `fotografie/`, `impressum/`, `datenschutz/`) um 0.1 erhöhen — auch bei reinen HTML-Änderungen, damit
   der sichtbare Marker mitwandert und Betreiber + Claude denselben Stand ablesen.
-  **Aktuell `N=5.0` (V5.0 / `v=5.0`).** Seit V4.4 sind es **fünf** HTML-Dateien, dazu
+  **Aktuell `N=5.1` (V5.1 / `v=5.1`).** Seit V4.4 sind es **fünf** HTML-Dateien, dazu
   `projekte/aurum-poechlarn/index.html`.
 - Kommentare & Commit-/PR-Sprache: **Deutsch** (wie im bestehenden Code).
 - Neue Videos: echte 11-stellige YouTube-ID in `data-yt` eintragen, `DEINE_YOUTUBE_ID` ersetzen.
@@ -499,6 +499,8 @@ Reine Doku-Änderungen an dieser Datei brauchen **keinen** Versions-Bump (der Fo
 nur die sichtbare Seite).
 
 ### Aktueller Stand (Stand 2026-12-25)
+- **V5.1 (2026-12-25): Icon-Buttons ohne Rahmen (Wunsch des Betreibers).** Am Handy nur noch die roten Icons,
+  linksbündig in einer Zeile, 28 px groß, Tippfläche 44 px.
 - **V5.0 (2026-12-25): Kontaktlinks am Handy als Icon-Buttons.** Im `≤800px`-Block stehen E-Mail, YouTube,
   Instagram und TikTok als vier gleich breite Buttons (56 px hoch) in einer Zeile. Der Text ist nur visuell
   versteckt und bleibt für Screenreader da. Der Abstand zum Senden-Button ist kleiner, die leere
@@ -545,7 +547,7 @@ nur die sichtbare Seite).
   Scroll-Fortschritt (Desktop), Klappe im Kontaktformular, neue Szene 03 Drohne mit 3D-Modell.
   Details unter „Code-Notizen" und „3D-Drohne". Sicherungspunkt vor dem Umbau: Git-Tag
   `vor-animationen` (auf `5501cac`, auch auf GitHub).
-- **Live-Version:** **V5.0** (`v=5.0`, s. o.). **Versionsschema seit V3.0:
+- **Live-Version:** **V5.1** (`v=5.1`, s. o.). **Versionsschema seit V3.0:
   Schritte von 0.1** (V2.9 → V3.0 → V3.1 …), s. „Konventionen". (Ablauf: … → V2.9 =
   E-Mail-Live-Prüfung → V3.0 = Texte + Pflichtfeld Nachricht → V3.1 = Szenenkopf einzeilig →
   V3.2 = Papierton fast weiß → V3.3 = Untertitel aus → V3.4 = Projekte-Szene ausgebaut →
@@ -558,7 +560,8 @@ nur die sichtbare Seite).
   V4.5 = Aurum ohne Gimbal-Foto → V4.6 = Gimbal-Foto wieder drin →
   V4.7 = Entenfoto links zugeschnitten →
   V4.8 = Pipes statt Schrägstriche → V4.9 = Footer am Handy geordnet →
-  V5.0 = Kontaktlinks am Handy als Icon-Buttons.)
+  V5.0 = Kontaktlinks am Handy als Icon-Buttons →
+  V5.1 = diese Buttons ohne Rahmen.)
 - **⚠️ Projekte-Szene ist ausgebaut (seit V3.4, Datenschutz):** Die zwei Kurzfilme („Was kommt
   danach?" / Postcard-Challenge und ALLEIN) sind **nicht** auf der Seite, solange die
   Datenschutzvereinbarungen mit den beteiligten Personen nicht unterschrieben sind. Der komplette
