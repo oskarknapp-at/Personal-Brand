@@ -958,7 +958,7 @@ body.menu-open { overflow: hidden; }
 }
 
 .faq-q::before {
-  content: "F / ";
+  content: "F | ";
   color: var(--red);
 }
 
@@ -1438,7 +1438,7 @@ html.is-locked { overflow: hidden; }
 
   .site-nav.has-burger nav a::before {
     counter-increment: navi;
-    content: "0" counter(navi) " / ";
+    content: "0" counter(navi) " | ";
     color: var(--red);
     font-weight: 500;
   }

@@ -399,7 +399,7 @@ function setupEmailCheck() {
           evaluate(true);
           input.focus();
         });
-        hint.append("MEINTEST DU / ", button, " ?");
+        hint.append("MEINTEST DU | ", button, " ?");
       });
       return true;
     }
@@ -470,20 +470,20 @@ function setupForm() {
 
     if (!form.access_key.value || form.access_key.value === "DEIN_ACCESS_KEY") {
       status.dataset.state = "error";
-      status.textContent = "FEHLER / Formular noch nicht aktiv. Access Key von web3forms.com eintragen.";
+      status.textContent = "FEHLER | Formular noch nicht aktiv. Access Key von web3forms.com eintragen.";
       return;
     }
 
     if (!checkEmail()) {
       status.dataset.state = "error";
-      status.textContent = "PRÜFEN / Bitte die E-Mail-Adresse korrigieren.";
+      status.textContent = "PRÜFEN | Bitte die E-Mail-Adresse korrigieren.";
       form.email.focus();
       return;
     }
 
     if (!form.message.value.trim()) {
       status.dataset.state = "error";
-      status.textContent = "PRÜFEN / Bitte noch eine Nachricht schreiben.";
+      status.textContent = "PRÜFEN | Bitte noch eine Nachricht schreiben.";
       form.message.focus();
       return;
     }
@@ -500,13 +500,13 @@ function setupForm() {
       const data = await response.json();
       if (!data.success) throw new Error(data.message);
 
-      status.textContent = "GESENDET / Is im Kasten.";
+      status.textContent = "GESENDET | Is im Kasten.";
       status.insertAdjacentHTML("afterbegin", CLAPPER);
       status.dataset.state = "sent";
       form.reset();
     } catch {
       status.dataset.state = "error";
-      status.textContent = "FEHLER / Nachricht kam nicht durch. Schreib mir direkt per E-Mail.";
+      status.textContent = "FEHLER | Nachricht kam nicht durch. Schreib mir direkt per E-Mail.";
     } finally {
       submit.disabled = false;
     }
