@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://okmedia.at/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -106,6 +106,63 @@
     </image:image>
     <image:image>
       <image:loc>https://okmedia.at/assets/meer-mit-boot-kassandra.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://okmedia.at/projekte/aurum-poechlarn/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://okmedia.at/assets/aurum/ente-von-oben-aurum-poechlarn.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okmedia.at/assets/aurum/luftaufnahme-stadtbad-poechlarn.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okmedia.at/assets/aurum/gastraum-aurum-poechlarn.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okmedia.at/assets/aurum/wandbild-aurum-poechlarn.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okmedia.at/assets/aurum/tisch-am-fenster-aurum-poechlarn.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okmedia.at/assets/aurum/gastraum-schild-aurum-poechlarn.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okmedia.at/assets/aurum/eingang-aurum-poechlarn.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okmedia.at/assets/aurum/dreh-gimbal-aurum-poechlarn.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okmedia.at/assets/aurum/daniel-peham-kueche-aurum-poechlarn.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okmedia.at/assets/aurum/dreh-interview-aurum-poechlarn.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okmedia.at/assets/aurum/schweinebauch-kruste-aurum-poechlarn.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okmedia.at/assets/aurum/ente-senfkaviar-aurum-poechlarn.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okmedia.at/assets/aurum/carpaccio-rote-ruebe-aurum-poechlarn.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okmedia.at/assets/aurum/trueffel-entenleber-aurum-poechlarn.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okmedia.at/assets/aurum/dessert-von-oben-aurum-poechlarn.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okmedia.at/assets/aurum/dessert-tempura-aurum-poechlarn.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://okmedia.at/assets/aurum/schweinebauch-aurum-poechlarn.jpg</image:loc>
     </image:image>
   </url>
   <url>
