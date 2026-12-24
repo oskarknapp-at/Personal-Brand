@@ -40,7 +40,7 @@ Kein Framework, kein Build-Step, kein `package.json`. Reines HTML/CSS/Vanilla-JS
   (`index.html`, `fotografie/index.html`, `impressum/index.html`, `datenschutz/index.html`) an
   **beiden** Stellen setzen:
   1. **Cache-Buster** `style.css?v=N` / `main.js?v=N` (zwingt Browser, neue Dateien zu laden).
-  2. **Sichtbare Footer-Version** `<span>SCHNITT: ENDE | VN</span>` — dient dem Betreiber als
+  2. **Sichtbare Footer-Version** `<span class="footer-version">SCHNITT: ENDE | VN</span>` — dient dem Betreiber als
      **Deploy-Marker**: Er sieht an der Live-Seite sofort, welche Version online ist, und kann
      bestätigen, dass sein Stand mit dem besprochenen übereinstimmt.
   Beide Zahlen sind **immer identisch**. Wird das vergessen, sehen wiederkehrende Besucher die
@@ -118,11 +118,11 @@ in `.form-status`), `.drone-canvas` (in `.drone-stage`, dazu Klasse `is-live`), 
   Schritte von 0.1** — die alte ganzzahlige V29 wurde als **V2.9** gelesen, danach `3.0`, `3.1`,
   `3.2` usw.; nach `3.9` kommt `4.0`. Der Cache-Buster trägt dieselbe Zahl (`?v=3.0`).
   - Cache-Buster: `style.css?v=N`, `main.js?v=N` (im `<head>`).
-  - Sichtbare Footer-Version: `<span>SCHNITT: ENDE | VN</span>` (Deploy-Marker für den Betreiber).
+  - Sichtbare Footer-Version: `<span class="footer-version">SCHNITT: ENDE | VN</span>` (Deploy-Marker für den Betreiber).
   Bei **jeder** Änderung, die live geht, `N` in **allen vier** HTML-Dateien (`index.html`,
   `fotografie/`, `impressum/`, `datenschutz/`) um 0.1 erhöhen — auch bei reinen HTML-Änderungen, damit
   der sichtbare Marker mitwandert und Betreiber + Claude denselben Stand ablesen.
-  **Aktuell `N=4.8` (V4.8 / `v=4.8`).** Seit V4.4 sind es **fünf** HTML-Dateien, dazu
+  **Aktuell `N=4.9` (V4.9 / `v=4.9`).** Seit V4.4 sind es **fünf** HTML-Dateien, dazu
   `projekte/aurum-poechlarn/index.html`.
 - Kommentare & Commit-/PR-Sprache: **Deutsch** (wie im bestehenden Code).
 - Neue Videos: echte 11-stellige YouTube-ID in `data-yt` eintragen, `DEINE_YOUTUBE_ID` ersetzen.
@@ -498,7 +498,10 @@ Erledigtes aus „Offene Punkte" streichen, neuen Eintrag in „Historie" (oben 
 Reine Doku-Änderungen an dieser Datei brauchen **keinen** Versions-Bump (der Footer-Marker betrifft
 nur die sichtbare Seite).
 
-### Aktueller Stand (Stand 2026-12-24)
+### Aktueller Stand (Stand 2026-12-25)
+- **V4.9 (2026-12-25): Footer am Handy geordnet.** Im `≤800px`-Block ist der Footer ein Raster: oben die
+  Links (44 px hoch), darunter Name links und Version rechts, dann die Ortszeile einzeilig. Der Trennstrich
+  im Namen (`.footer-sep`) ist dort ausgeblendet. Am Desktop unverändert.
 - **V4.8 (2026-12-24): Pipes statt Schrägstriche.** Alle sichtbaren Trennzeichen auf den fünf Seiten, in
   den Formularmeldungen (`main.js`) und im Handy-Menü (`style.css`) sind jetzt ` | ` statt ` / `
   (Betreiber-Wunsch). Design, Schrift, Timecodes und Texte bleiben unverändert, neue Labels ebenfalls mit
@@ -538,7 +541,7 @@ nur die sichtbare Seite).
   Scroll-Fortschritt (Desktop), Klappe im Kontaktformular, neue Szene 03 Drohne mit 3D-Modell.
   Details unter „Code-Notizen" und „3D-Drohne". Sicherungspunkt vor dem Umbau: Git-Tag
   `vor-animationen` (auf `5501cac`, auch auf GitHub).
-- **Live-Version:** **V4.8** (`v=4.8`, s. o.). **Versionsschema seit V3.0:
+- **Live-Version:** **V4.9** (`v=4.9`, s. o.). **Versionsschema seit V3.0:
   Schritte von 0.1** (V2.9 → V3.0 → V3.1 …), s. „Konventionen". (Ablauf: … → V2.9 =
   E-Mail-Live-Prüfung → V3.0 = Texte + Pflichtfeld Nachricht → V3.1 = Szenenkopf einzeilig →
   V3.2 = Papierton fast weiß → V3.3 = Untertitel aus → V3.4 = Projekte-Szene ausgebaut →
@@ -550,7 +553,7 @@ nur die sichtbare Seite).
   V4.3 = neue Kurzbeschreibung Startseite → V4.4 = Projekte-Bereich mit Aurum Pöchlarn →
   V4.5 = Aurum ohne Gimbal-Foto → V4.6 = Gimbal-Foto wieder drin →
   V4.7 = Entenfoto links zugeschnitten →
-  V4.8 = Pipes statt Schrägstriche.)
+  V4.8 = Pipes statt Schrägstriche → V4.9 = Footer am Handy geordnet.)
 - **⚠️ Projekte-Szene ist ausgebaut (seit V3.4, Datenschutz):** Die zwei Kurzfilme („Was kommt
   danach?" / Postcard-Challenge und ALLEIN) sind **nicht** auf der Seite, solange die
   Datenschutzvereinbarungen mit den beteiligten Personen nicht unterschrieben sind. Der komplette
