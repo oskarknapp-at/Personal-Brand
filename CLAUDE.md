@@ -122,7 +122,7 @@ in `.form-status`), `.drone-canvas` (in `.drone-stage`, dazu Klasse `is-live`), 
   Bei **jeder** Änderung, die live geht, `N` in **allen vier** HTML-Dateien (`index.html`,
   `fotografie/`, `impressum/`, `datenschutz/`) um 0.1 erhöhen — auch bei reinen HTML-Änderungen, damit
   der sichtbare Marker mitwandert und Betreiber + Claude denselben Stand ablesen.
-  **Aktuell `N=4.4` (V4.4 / `v=4.4`).** Seit V4.4 sind es **fünf** HTML-Dateien, dazu
+  **Aktuell `N=4.5` (V4.5 / `v=4.5`).** Seit V4.4 sind es **fünf** HTML-Dateien, dazu
   `projekte/aurum-poechlarn/index.html`.
 - Kommentare & Commit-/PR-Sprache: **Deutsch** (wie im bestehenden Code).
 - Neue Videos: echte 11-stellige YouTube-ID in `data-yt` eintragen, `DEINE_YOUTUBE_ID` ersetzen.
@@ -533,7 +533,7 @@ nur die sichtbare Seite).
   Scroll-Fortschritt (Desktop), Klappe im Kontaktformular, neue Szene 03 Drohne mit 3D-Modell.
   Details unter „Code-Notizen" und „3D-Drohne". Sicherungspunkt vor dem Umbau: Git-Tag
   `vor-animationen` (auf `5501cac`, auch auf GitHub).
-- **Live-Version:** **V4.4** (`v=4.4`, s. o.). **Versionsschema seit V3.0:
+- **Live-Version:** **V4.5** (`v=4.5`, s. o.). **Versionsschema seit V3.0:
   Schritte von 0.1** (V2.9 → V3.0 → V3.1 …), s. „Konventionen". (Ablauf: … → V2.9 =
   E-Mail-Live-Prüfung → V3.0 = Texte + Pflichtfeld Nachricht → V3.1 = Szenenkopf einzeilig →
   V3.2 = Papierton fast weiß → V3.3 = Untertitel aus → V3.4 = Projekte-Szene ausgebaut →
@@ -542,7 +542,8 @@ nur die sichtbare Seite).
   V3.7 = Klappe zurück auf V3.5, anime.js selbst gehostet → V3.8 = Propeller-Unschärfe,
   Zählwerk langsamer → V3.9 = Standgas, schnell nur beim Abheben → V4.0 = Sucher-Overlay weg →
   V4.1 = lokale SEO, Unterseite Fotografie → V4.2 = Galerie-Reihen immer voll →
-  V4.3 = neue Kurzbeschreibung Startseite → V4.4 = Projekte-Bereich mit Aurum Pöchlarn.)
+  V4.3 = neue Kurzbeschreibung Startseite → V4.4 = Projekte-Bereich mit Aurum Pöchlarn →
+  V4.5 = Aurum ohne Gimbal-Foto.)
 - **⚠️ Projekte-Szene ist ausgebaut (seit V3.4, Datenschutz):** Die zwei Kurzfilme („Was kommt
   danach?" / Postcard-Challenge und ALLEIN) sind **nicht** auf der Seite, solange die
   Datenschutzvereinbarungen mit den beteiligten Personen nicht unterschrieben sind. Der komplette
@@ -712,6 +713,9 @@ nur die sichtbare Seite).
   Playwright (kein `lavfi`, kein H.264-Decode/libvpx-Encode) → für Kompression/WebM/Poster **unbrauchbar**.
 
 ### Historie (neueste oben)
+- **2026-12-24 — Aurum: Gimbal-Foto entfernt (V4.5):** Betreiberwunsch. `dreh-gimbal-aurum-poechlarn`
+  (Oskar filmt Daniel in der Küche) ist aus der Unterseite und aus `assets/aurum/` gelöscht, **nicht
+  wieder einbauen**. Die Seite hat jetzt 16 Fotos. Version 4.4 → 4.5.
 - **2026-12-24 — Projekte-Bereich und Aurum Pöchlarn (V4.4):** Betreiberwunsch: Teaser auf der
   Startseite gleich nach dem Showreel plus eigene Unterseite, erster Eintrag eines wachsenden
   Bereichs. 17 Fotos, Schweinebauch-Reel, Bericht zur Vorgehensweise, Zitat und Logo (Freigabe laut
