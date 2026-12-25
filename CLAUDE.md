@@ -122,7 +122,7 @@ in `.form-status`), `.drone-canvas` (in `.drone-stage`, dazu Klasse `is-live`), 
   Bei **jeder** Änderung, die live geht, `N` in **allen vier** HTML-Dateien (`index.html`,
   `fotografie/`, `impressum/`, `datenschutz/`) um 0.1 erhöhen — auch bei reinen HTML-Änderungen, damit
   der sichtbare Marker mitwandert und Betreiber + Claude denselben Stand ablesen.
-  **Aktuell `N=5.3` (V5.3 / `v=5.3`).** Seit V4.4 sind es **fünf** HTML-Dateien, dazu
+  **Aktuell `N=5.4` (V5.4 / `v=5.4`).** Seit V4.4 sind es **fünf** HTML-Dateien, dazu
   `projekte/aurum-poechlarn/index.html`.
 - Kommentare & Commit-/PR-Sprache: **Deutsch** (wie im bestehenden Code).
 - Neue Videos: echte 11-stellige YouTube-ID in `data-yt` eintragen, `DEINE_YOUTUBE_ID` ersetzen.
@@ -553,7 +553,7 @@ nur die sichtbare Seite).
   Scroll-Fortschritt (Desktop), Klappe im Kontaktformular, neue Szene 03 Drohne mit 3D-Modell.
   Details unter „Code-Notizen" und „3D-Drohne". Sicherungspunkt vor dem Umbau: Git-Tag
   `vor-animationen` (auf `5501cac`, auch auf GitHub).
-- **Live-Version:** **V5.3** (`v=5.3`, s. o.). **Versionsschema seit V3.0:
+- **Live-Version:** **V5.4** (`v=5.4`, s. o.). **Versionsschema seit V3.0:
   Schritte von 0.1** (V2.9 → V3.0 → V3.1 …), s. „Konventionen". (Ablauf: … → V2.9 =
   E-Mail-Live-Prüfung → V3.0 = Texte + Pflichtfeld Nachricht → V3.1 = Szenenkopf einzeilig →
   V3.2 = Papierton fast weiß → V3.3 = Untertitel aus → V3.4 = Projekte-Szene ausgebaut →
@@ -569,7 +569,8 @@ nur die sichtbare Seite).
   V5.0 = Kontaktlinks am Handy als Icon-Buttons →
   V5.1 = diese Buttons ohne Rahmen →
   V5.2 = Instagram-Icon korrigiert →
-  V5.3 = blasse Striche unter den Kontaktlinks in Safari.)
+  V5.3 = blasse Striche unter den Kontaktlinks in Safari →
+  V5.4 = Schaum-Satz bei Aurum neu.)
 - **⚠️ Projekte-Szene ist ausgebaut (seit V3.4, Datenschutz):** Die zwei Kurzfilme („Was kommt
   danach?" / Postcard-Challenge und ALLEIN) sind **nicht** auf der Seite, solange die
   Datenschutzvereinbarungen mit den beteiligten Personen nicht unterschrieben sind. Der komplette
@@ -739,6 +740,9 @@ nur die sichtbare Seite).
   Playwright (kein `lavfi`, kein H.264-Decode/libvpx-Encode) → für Kompression/WebM/Poster **unbrauchbar**.
 
 ### Historie (neueste oben)
+- **2026-12-25 — Aurum: Schaum-Satz neu (V5.4):** Der alte Satz klang laut Betreiber nach einem Fehler
+  und nicht nach ihm. Jetzt: „Beim Schaum muss es schnell gehen. Teller hinstellen, abdrücken, fertig.“
+  PR #58 trägt im Titel irrtümlich V4.8, die Versionsnummer kam im PR danach. Version 5.3 → 5.4.
 - **2026-12-24 — Aurum: Entenfoto links zugeschnitten (V4.7):** Betreiberwunsch. Von
   `ente-von-oben-aurum-poechlarn` links rund 3 % weg, der Rand neben den Gabeln ist jetzt gleich breit
   wie der rechts neben der Serviette. Gilt für Startseite und Unterseite (gleiche Dateien, jetzt
