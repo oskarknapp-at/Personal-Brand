@@ -537,8 +537,8 @@ Reine Doku-Änderungen an dieser Datei brauchen **keinen** Versions-Bump (der Fo
 nur die sichtbare Seite).
 
 ### Aktueller Stand (Stand 2026-12-30)
-- **V5.8 (2026-12-30): Umweg aus dem Instagram-Browser** für YouTube und TikTok auf `/links/`. Test am echten
-  iPhone durch den Betreiber steht noch aus.
+- **V5.8 (2026-12-30): Umweg aus dem Instagram-Browser** für YouTube und TikTok auf `/links/`. Vom Betreiber
+  am 2026-12-30 getestet: Aus Instagram kommt man direkt zu YouTube und TikTok.
 - **V5.7 (2026-12-30): Favicon-Dateien, Link-Seite `/links/`, GoatCounter.** Details unter
   „Code-Notizen“. GoatCounter zählt auf allen Seiten. Neue Absätze „Besucherzählung (GoatCounter)“
   und „Widerspruchsrecht (Art. 21 DSGVO)“ in der Datenschutzerklärung.
@@ -701,7 +701,6 @@ nur die sichtbare Seite).
   (s. o.). Das frühere `<img fetchpriority="high">` gibt es dort nicht mehr.
 
 ### Offene Punkte (TODO)
-- **Umweg aus dem Instagram-Browser (V5.8):** Betreiber testet am iPhone, ob sich YouTube und TikTok öffnen.
 - **Linktree entfernen, sobald der Betreiber Linktree abschaltet (nicht vorher):** `sameAs` im
   Person-Schema von `index.html` und die Zeile unter „Profile“ in `llms.txt`.
 - **Aurum:** Reels „Gemüse“ (ab 3.1.2027) und „Ein Teller entsteht“ (ab 10.1.2027) ergänzen, sobald
@@ -803,7 +802,7 @@ nur die sichtbare Seite).
 ### Historie (neueste oben)
 - **2026-12-30 — Umweg aus dem Instagram-Browser (V5.8):** Betreiberwunsch, damit YouTube und TikTok aus
   Instagram heraus in der App landen können. Neue Datei `links/links.js`, Details unter „Code-Notizen“. In
-  Chromium mit nachgestellten Browser-Kennungen geprüft, nicht am echten iPhone. Version 5.7 → 5.8.
+  Chromium mit nachgestellten Browser-Kennungen geprüft, danach vom Betreiber aus Instagram heraus bestätigt. PR #63. Version 5.7 → 5.8.
 - **2026-12-30 — Favicon-Dateien, Link-Seite, GoatCounter (V5.7):** `/favicon.ico` gab 404, das Icon war
   nur als data:-URI eingebunden. Jetzt vier echte Dateien. Neue Seite `links/` als Ersatz für Linktree.
   GoatCounter war zuerst nur für `/links/` geplant, zählt auf Betreiberwunsch aber Aufrufe auf allen Seiten.
