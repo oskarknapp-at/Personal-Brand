@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://okmedia.at/sitemap.xml
+Sitemap: https://oskarknapp.at/sitemap.xml
