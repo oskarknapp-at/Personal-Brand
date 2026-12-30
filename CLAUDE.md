@@ -771,8 +771,9 @@ nur die sichtbare Seite).
   Filmstreifen an der Kamera (Auftrag: Strichzeichnung in Rot und Ink).
 
 ### Sandbox-Wissen (spart nächstes Mal Zeit)
-- **oskarknapp.at (und okmedia.at) ist aus der Sandbox nicht erreichbar** (Proxy blockt → `curl` gibt `000`).
-  Live-Verifikation daher nur durch den Betreiber oder externe Tools (PageSpeed, Rich-Results-Test).
+- **oskarknapp.at ist seit 2026-12-30 aus der Sandbox erreichbar**, wenn die Cloud-Umgebung „Standard“ läuft
+  (Host dort freigegeben). In anderen Umgebungen blockt der Proxy (`curl` gibt `000`), dann prüft der
+  Betreiber live oder ein externes Tool (PageSpeed, Rich-Results-Test).
 - **Pillow mit WebP** installierbar via `pip3 install --break-system-packages Pillow` (WebP-Support ist da).
 - **Bild-Varianten-Konvention:** `assets/<name>-<breite>.webp` (480/960/voll), Original `assets/<name>.jpg`.
 - Externe Hosts (`youtube.com`, `placehold.co`, `jsdelivr`) im Playwright-Test mit `page.route(...).abort()` mocken.
