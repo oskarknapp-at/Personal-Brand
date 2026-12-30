@@ -32,7 +32,7 @@ Kein Framework, kein Build-Step, kein `package.json`. Reines HTML/CSS/Vanilla-JS
 - **Alle Animationen ≤ 600 ms.** **Ausnahmen seit V3.6 (Betreiber-Wunsch):** Ausklappen der Drohne
   900 ms, Bildzählwerk im About 1050 bzw. 1300 ms (seit V3.8, vorher 700/850). Die Großansicht blendet in 250 ms über.
 - **⚠️ KEIN KOMMENTAR IM AUSGELIEFERTEN CODE (PFLICHT):** `index.html`, `fotografie/index.html`,
-  `links/index.html`, `projekte/*/index.html`, `impressum/index.html`, `datenschutz/index.html`, `main.js`, `style.css` bleiben **komplett kommentarfrei** — kein
+  `links/index.html`, `projekte/*/index.html`, `impressum/index.html`, `datenschutz/index.html`, `links/links.js`, `main.js`, `style.css` bleiben **komplett kommentarfrei** — kein
   `<!-- … -->`, kein `/* … */`, kein `//`. **Jede** Erklärung, Begründung oder Notiz gehört in
   **diese CLAUDE.md** (Abschnitt „Code-Notizen" für dauerhaftes Wissen, „Arbeitsprotokoll" für den
   Verlauf), niemals in den Quelltext. Betrifft auch TODOs und Platzhalter-Hinweise → als „Offene
@@ -63,7 +63,8 @@ Kein Framework, kein Build-Step, kein `package.json`. Reines HTML/CSS/Vanilla-JS
 | `style.css` | Gesamtes Styling. Abschnitte per `/* ---------- … ---------- */`. Design-Tokens in `:root`. |
 | `impressum/`, `datenschutz/` | Rechtstexte, eigene `index.html`, teilen sich `../style.css`. |
 | `assets/` | Fotos, `fonts/`, `drohne/` (Standbild als WebP in 480/960/1600 und `mavic-3-classic.glb`), `vendor/` (three.js-Bündel und anime.js, die einzigen Dateien mit Lizenz-Kommentar, s. „3D-Drohne"). |
-| `links/index.html` | Link-Seite für Instagram und TikTok (seit V5.7, Ersatz für Linktree). `noindex, follow`, **nicht** in Sitemap, Navigation und `llms.txt`. Lädt `../style.css`, aber **nicht** `main.js`. |
+| `links/index.html` | Link-Seite für Instagram und TikTok (seit V5.7, Ersatz für Linktree). `noindex, follow`, **nicht** in Sitemap, Navigation und `llms.txt`. Lädt `../style.css` und `links.js`, aber **nicht** `main.js`. |
+| `links/links.js` | Weg aus dem Instagram-Browser für YouTube und TikTok (seit V5.8, s. „Code-Notizen“). |
 | `favicon.ico`, `favicon.svg`, `favicon-96x96.png`, `apple-touch-icon.png` | Favicons im Repo-Root (seit V5.7), in allen HTML-Dateien verlinkt. |
 | `robots.txt`, `sitemap.xml` | SEO. Die Sitemap hat seit V4.1 Bild-Einträge (`image:image`) für alle Galerie-Fotos. |
 | `assets/og-*.jpg`, `assets/showreel-poster.jpg` | Vorschaubilder 1200×630 für `og:image` (Start: Schallaburg, Unterseite: Stift Melk) und das Poster-Still (erstes Bild des Showreels) für `VideoObject.thumbnailUrl`. Werden von der Seite selbst nicht geladen. |
@@ -128,7 +129,7 @@ in `.form-status`), `.drone-canvas` (in `.drone-stage`, dazu Klasse `is-live`), 
   Bei **jeder** Änderung, die live geht, `N` in **allen sechs** HTML-Dateien (`index.html`,
   `fotografie/`, `projekte/aurum-poechlarn/`, `links/`, `impressum/`, `datenschutz/`) um 0.1 erhöhen — auch bei reinen HTML-Änderungen, damit
   der sichtbare Marker mitwandert und Betreiber + Claude denselben Stand ablesen.
-  **Aktuell `N=5.7` (V5.7 / `v=5.7`).**
+  **Aktuell `N=5.8` (V5.8 / `v=5.8`).**
 - Kommentare & Commit-/PR-Sprache: **Deutsch** (wie im bestehenden Code).
 - Neue Videos: echte 11-stellige YouTube-ID in `data-yt` eintragen, `DEINE_YOUTUBE_ID` ersetzen.
 
@@ -418,6 +419,15 @@ Begründungen hier. Ergänzen, wenn eine Entscheidung sonst nur aus dem Code ers
   langsam (bei 430 px langsam rund 110 px zu weit, Formular trotzdem sichtbar). Bei 320 px (iPhone SE 1. Gen)
   landet man meist rund 190 px zu hoch, weil die Seite nach dem Sprung noch wächst, und muss ein Stück
   scrollen. Bestand schon vorher (`main.js` unverändert), offen gelassen.
+- **Weg aus dem Instagram-Browser (`links/links.js`, seit V5.8):** Im eingebauten Browser von Instagram
+  öffnen Links zu YouTube und TikTok meist nur die Webseite statt der App. Links mit `data-handoff` rufen
+  deshalb **nur im Instagram-Browser auf iPhone und iPad** (User-Agent) `instagram://extbrowser/?url=…` auf.
+  Instagram fragt nach und öffnet den Standardbrowser, von dort kann die App übernehmen. Die Adresse ist
+  **inoffiziell** und kann jederzeit wegfallen (Quelle: plugwith.me, Stand Dezember 2026). Deshalb der Rückfall:
+  Passiert 2 s nichts, öffnet sich der normale Link, ein zweiter Tipp öffnet ihn sofort. Lief der Timer viel
+  zu spät, war Instagram im Hintergrund, dann hat es geklappt (iOS hält Timer an, `visibilitychange` kommt dort
+  nicht immer). Kein `x-safari-https://`, das ist in Instagram unzuverlässig. „Schreib mir“, Website, Aurum und
+  Instagram bleiben normale Links. Funktioniert der Umweg nicht mehr: `data-handoff` und `links.js` entfernen.
 - **GoatCounter:** `assets/vendor/goatcounter.js` ist unverändert `public/count.js` aus
   `github.com/arp242/goatcounter`, Tag v2.7.0. Konto: `oskarknapp.goatcounter.com`. Selbst-Hosting laut Doku erlaubt, der
   Endpunkt `/count` bleibt kompatibel. Eingebunden mit `async` als letzte Zeile vor `</body>`, auf allen Seiten gleich.
@@ -527,6 +537,8 @@ Reine Doku-Änderungen an dieser Datei brauchen **keinen** Versions-Bump (der Fo
 nur die sichtbare Seite).
 
 ### Aktueller Stand (Stand 2026-12-30)
+- **V5.8 (2026-12-30): Umweg aus dem Instagram-Browser** für YouTube und TikTok auf `/links/`. Test am echten
+  iPhone durch den Betreiber steht noch aus.
 - **V5.7 (2026-12-30): Favicon-Dateien, Link-Seite `/links/`, GoatCounter.** Details unter
   „Code-Notizen“. GoatCounter zählt auf allen Seiten. Neue Absätze „Besucherzählung (GoatCounter)“
   und „Widerspruchsrecht (Art. 21 DSGVO)“ in der Datenschutzerklärung.
@@ -589,7 +601,7 @@ nur die sichtbare Seite).
   Scroll-Fortschritt (Desktop), Klappe im Kontaktformular, neue Szene 03 Drohne mit 3D-Modell.
   Details unter „Code-Notizen" und „3D-Drohne". Sicherungspunkt vor dem Umbau: Git-Tag
   `vor-animationen` (auf `5501cac`, auch auf GitHub).
-- **Live-Version:** **V5.7** (`v=5.7`, s. o.). **Versionsschema seit V3.0:
+- **Live-Version:** **V5.8** (`v=5.8`, s. o.). **Versionsschema seit V3.0:
   Schritte von 0.1** (V2.9 → V3.0 → V3.1 …), s. „Konventionen". (Ablauf: … → V2.9 =
   E-Mail-Live-Prüfung → V3.0 = Texte + Pflichtfeld Nachricht → V3.1 = Szenenkopf einzeilig →
   V3.2 = Papierton fast weiß → V3.3 = Untertitel aus → V3.4 = Projekte-Szene ausgebaut →
@@ -609,7 +621,8 @@ nur die sichtbare Seite).
   V5.4 = Schaum-Satz bei Aurum neu →
   V5.5 = Aurum ohne den Satz zum Feinschliff →
   V5.6 = Umzug auf oskarknapp.at →
-  V5.7 = Favicon-Dateien, Link-Seite, GoatCounter.)
+  V5.7 = Favicon-Dateien, Link-Seite, GoatCounter →
+  V5.8 = Umweg aus dem Instagram-Browser.)
 - **⚠️ Projekte-Szene ist ausgebaut (seit V3.4, Datenschutz):** Die zwei Kurzfilme („Was kommt
   danach?" / Postcard-Challenge und ALLEIN) sind **nicht** auf der Seite, solange die
   Datenschutzvereinbarungen mit den beteiligten Personen nicht unterschrieben sind. Der komplette
@@ -688,6 +701,7 @@ nur die sichtbare Seite).
   (s. o.). Das frühere `<img fetchpriority="high">` gibt es dort nicht mehr.
 
 ### Offene Punkte (TODO)
+- **Umweg aus dem Instagram-Browser (V5.8):** Betreiber testet am iPhone, ob sich YouTube und TikTok öffnen.
 - **Linktree entfernen, sobald der Betreiber Linktree abschaltet (nicht vorher):** `sameAs` im
   Person-Schema von `index.html` und die Zeile unter „Profile“ in `llms.txt`.
 - **Aurum:** Reels „Gemüse“ (ab 3.1.2027) und „Ein Teller entsteht“ (ab 10.1.2027) ergänzen, sobald
@@ -787,6 +801,9 @@ nur die sichtbare Seite).
   Playwright (kein `lavfi`, kein H.264-Decode/libvpx-Encode) → für Kompression/WebM/Poster **unbrauchbar**.
 
 ### Historie (neueste oben)
+- **2026-12-30 — Umweg aus dem Instagram-Browser (V5.8):** Betreiberwunsch, damit YouTube und TikTok aus
+  Instagram heraus in der App landen können. Neue Datei `links/links.js`, Details unter „Code-Notizen“. In
+  Chromium mit nachgestellten Browser-Kennungen geprüft, nicht am echten iPhone. Version 5.7 → 5.8.
 - **2026-12-30 — Favicon-Dateien, Link-Seite, GoatCounter (V5.7):** `/favicon.ico` gab 404, das Icon war
   nur als data:-URI eingebunden. Jetzt vier echte Dateien. Neue Seite `links/` als Ersatz für Linktree.
   GoatCounter war zuerst nur für `/links/` geplant, zählt auf Betreiberwunsch aber Aufrufe auf allen Seiten.
