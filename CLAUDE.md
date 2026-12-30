@@ -23,8 +23,8 @@ Kein Framework, kein Build-Step, kein `package.json`. Reines HTML/CSS/Vanilla-JS
   (`utils.set`), nie im CSS versteckt.
 - **DSGVO:** YouTube lädt erst **nach Klick** und nur über `youtube-nocookie.com`. Keine Tracker,
   keine externen Requests beim Seitenaufbau (Schriften & Icons sind selbst gehostet).
-  **Einzige Ausnahme seit V5.7:** GoatCounter zählt Aufrufe und Klicks, aber **nur auf `/links/`**
-  (s. „Code-Notizen“, Link-Seite). Auf keine andere Seite übernehmen.
+  **Einzige Ausnahme seit V5.7:** GoatCounter zählt Aufrufe auf **allen** Seiten, Klicks auf Buttons
+  **nur auf `/links/`** (s. „Code-Notizen“, GoatCounter). Neue Seiten bekommen dieselbe Script-Zeile.
 - Schriften selbst gehostet in `assets/fonts/` (Archivo variable, IBM Plex Mono 400/500/600).
 - **three.js (seit V3.5) ist selbst gehostet**, kein CDN: `assets/vendor/three-drohne.min.js` ist ein
   einmalig gebautes Bündel (s. „3D-Drohne"). Es wird **nur** von `setupDrone()` nachgeladen, nie
@@ -414,12 +414,17 @@ Begründungen hier. Ergänzen, wenn eine Entscheidung sonst nur aus dem Code ers
   sein (gemessen bis 390×664). Externe Links öffnen bewusst **im selben Tab** (kein `target="_blank"`),
   weil neue Tabs in den Browsern von Instagram und TikTok hängen können. Portrait:
   `oskar-knapp-portrait-klein-320.webp`, quadratischer Ausschnitt aus dem About-Portrait
-  (900×1200, Bereich 150/0 bis 750/600). `/#kontakt` landet mobil beim Formular, auch langsam und ohne
-  Scroll-Anchoring (Safari) nachgestellt.
+  (900×1200, Bereich 150/0 bis 750/600). `/#kontakt` landet bei 390 und 430 px beim Formular, auch
+  langsam (bei 430 px langsam rund 110 px zu weit, Formular trotzdem sichtbar). Bei 320 px (iPhone SE 1. Gen)
+  landet man meist rund 190 px zu hoch, weil die Seite nach dem Sprung noch wächst, und muss ein Stück
+  scrollen. Bestand schon vorher (`main.js` unverändert), offen gelassen.
 - **GoatCounter:** `assets/vendor/goatcounter.js` ist unverändert `public/count.js` aus
-  `github.com/arp242/goatcounter`, Tag v2.7.0. Selbst-Hosting laut Doku erlaubt, der Endpunkt
-  `/count` bleibt kompatibel. Eingebunden mit `defer` statt `async`: Das Skript bindet die Klicks sofort
-  beim Start, mit `async` könnten die Buttons noch fehlen. Klick-Namen: `links-schreiben`,
+  `github.com/arp242/goatcounter`, Tag v2.7.0. Konto: `oskarknapp.goatcounter.com`. Selbst-Hosting laut Doku erlaubt, der
+  Endpunkt `/count` bleibt kompatibel. Eingebunden mit `async` als letzte Zeile vor `</body>`, auf allen Seiten gleich.
+  **Nicht in den `<head>` verschieben:** Das Skript bindet die Klicks sofort beim Start, auf `/links/`
+  könnten die Buttons dann noch fehlen. Eigene Aufrufe ausschließen: `https://oskarknapp.at/#toggle-goatcounter`
+  einmal pro Browser öffnen (nochmal öffnen schaltet wieder ein) oder in GoatCounter unter Settings →
+  Tracking → „Ignore IPs“. Klick-Namen: `links-schreiben`,
   `links-website`, `links-aurum`, `links-youtube`, `links-instagram`, `links-tiktok`. `data-goatcounter-title`
   ist nötig, sonst schickt das Skript das HTML des Buttons mit. Der E-Mail-Textlink wird nicht gezählt.
   Derselbe Besucher zählt pro Name nur einmal in acht Stunden (beim Testen beachten). In GoatCounter
@@ -523,7 +528,8 @@ nur die sichtbare Seite).
 
 ### Aktueller Stand (Stand 2026-12-30)
 - **V5.7 (2026-12-30): Favicon-Dateien, Link-Seite `/links/`, GoatCounter.** Details unter
-  „Code-Notizen“. Neuer Absatz „Klickzählung auf der Link-Seite“ in der Datenschutzerklärung.
+  „Code-Notizen“. GoatCounter zählt auf allen Seiten. Neue Absätze „Besucherzählung (GoatCounter)“
+  und „Widerspruchsrecht (Art. 21 DSGVO)“ in der Datenschutzerklärung.
 - **V5.6 (2026-12-30): Umzug von okmedia.at auf oskarknapp.at.** Alle absoluten Adressen (Canonical, OG,
   Schema-IDs, Sitemap, `robots.txt`, `llms.txt`, `CNAME`, Archiv-Blöcke 4 und 6) zeigen auf
   `https://oskarknapp.at/`. **Pfade und Dateinamen bleiben, wie sie sind**, sonst laufen die
@@ -782,6 +788,7 @@ nur die sichtbare Seite).
 ### Historie (neueste oben)
 - **2026-12-30 — Favicon-Dateien, Link-Seite, GoatCounter (V5.7):** `/favicon.ico` gab 404, das Icon war
   nur als data:-URI eingebunden. Jetzt vier echte Dateien. Neue Seite `links/` als Ersatz für Linktree.
+  GoatCounter war zuerst nur für `/links/` geplant, zählt auf Betreiberwunsch aber Aufrufe auf allen Seiten.
   Geprüft bei 320 bis 1440 px: kein Überlauf, alle Links gehen auch mit geblocktem GoatCounter und ohne
   JS, keine Cookies, bestehende Seiten bildgleich (außer Version und Datenschutz-Absatz). Merge erst nach
   Freigabe (Betreiber-Vorgabe). Version 5.6 → 5.7. Branch `claude/links-seite-favicon`.
