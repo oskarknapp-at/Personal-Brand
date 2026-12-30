@@ -22,7 +22,9 @@ Kein Framework, kein Build-Step, kein `package.json`. Reines HTML/CSS/Vanilla-JS
   Formular klassisch per POST senden. Startzustände von Animationen werden erst in JS gesetzt
   (`utils.set`), nie im CSS versteckt.
 - **DSGVO:** YouTube lädt erst **nach Klick** und nur über `youtube-nocookie.com`. Keine Tracker,
-  keine externen Requests beim Seitenaufbau (Schriften & Icons sind selbst gehostet / Daten-URIs).
+  keine externen Requests beim Seitenaufbau (Schriften & Icons sind selbst gehostet).
+  **Einzige Ausnahme seit V5.7:** GoatCounter zählt Aufrufe und Klicks, aber **nur auf `/links/`**
+  (s. „Code-Notizen“, Link-Seite). Auf keine andere Seite übernehmen.
 - Schriften selbst gehostet in `assets/fonts/` (Archivo variable, IBM Plex Mono 400/500/600).
 - **three.js (seit V3.5) ist selbst gehostet**, kein CDN: `assets/vendor/three-drohne.min.js` ist ein
   einmalig gebautes Bündel (s. „3D-Drohne"). Es wird **nur** von `setupDrone()` nachgeladen, nie
@@ -30,15 +32,16 @@ Kein Framework, kein Build-Step, kein `package.json`. Reines HTML/CSS/Vanilla-JS
 - **Alle Animationen ≤ 600 ms.** **Ausnahmen seit V3.6 (Betreiber-Wunsch):** Ausklappen der Drohne
   900 ms, Bildzählwerk im About 1050 bzw. 1300 ms (seit V3.8, vorher 700/850). Die Großansicht blendet in 250 ms über.
 - **⚠️ KEIN KOMMENTAR IM AUSGELIEFERTEN CODE (PFLICHT):** `index.html`, `fotografie/index.html`,
-  `impressum/index.html`, `datenschutz/index.html`, `main.js`, `style.css` bleiben **komplett kommentarfrei** — kein
+  `links/index.html`, `projekte/*/index.html`, `impressum/index.html`, `datenschutz/index.html`, `main.js`, `style.css` bleiben **komplett kommentarfrei** — kein
   `<!-- … -->`, kein `/* … */`, kein `//`. **Jede** Erklärung, Begründung oder Notiz gehört in
   **diese CLAUDE.md** (Abschnitt „Code-Notizen" für dauerhaftes Wissen, „Arbeitsprotokoll" für den
   Verlauf), niemals in den Quelltext. Betrifft auch TODOs und Platzhalter-Hinweise → als „Offene
   Punkte" hier führen, nicht als Kommentar im Code.
 - **⚠️ VERSION — BEI JEDEM DEPLOY PFLICHT (EINE Zahl `N`, überall gleich):** Bei **jeder**
   Änderung, die live geht, `N` um **0.1** erhöhen (Schema seit 2026-07-25: `3.0` → `3.1` → … →
-  `3.9` → `4.0`) und **in allen vier** HTML-Dateien (seit V4.1)
-  (`index.html`, `fotografie/index.html`, `impressum/index.html`, `datenschutz/index.html`) an
+  `3.9` → `4.0`) und **in allen sechs** HTML-Dateien (seit V5.7)
+  (`index.html`, `fotografie/index.html`, `projekte/aurum-poechlarn/index.html`, `links/index.html`,
+  `impressum/index.html`, `datenschutz/index.html`) an
   **beiden** Stellen setzen:
   1. **Cache-Buster** `style.css?v=N` / `main.js?v=N` (zwingt Browser, neue Dateien zu laden).
   2. **Sichtbare Footer-Version** `<span class="footer-version">SCHNITT: ENDE | VN</span>` — dient dem Betreiber als
@@ -60,6 +63,8 @@ Kein Framework, kein Build-Step, kein `package.json`. Reines HTML/CSS/Vanilla-JS
 | `style.css` | Gesamtes Styling. Abschnitte per `/* ---------- … ---------- */`. Design-Tokens in `:root`. |
 | `impressum/`, `datenschutz/` | Rechtstexte, eigene `index.html`, teilen sich `../style.css`. |
 | `assets/` | Fotos, `fonts/`, `drohne/` (Standbild als WebP in 480/960/1600 und `mavic-3-classic.glb`), `vendor/` (three.js-Bündel und anime.js, die einzigen Dateien mit Lizenz-Kommentar, s. „3D-Drohne"). |
+| `links/index.html` | Link-Seite für Instagram und TikTok (seit V5.7, Ersatz für Linktree). `noindex, follow`, **nicht** in Sitemap, Navigation und `llms.txt`. Lädt `../style.css`, aber **nicht** `main.js`. |
+| `favicon.ico`, `favicon.svg`, `favicon-96x96.png`, `apple-touch-icon.png` | Favicons im Repo-Root (seit V5.7), in allen HTML-Dateien verlinkt. |
 | `robots.txt`, `sitemap.xml` | SEO. Die Sitemap hat seit V4.1 Bild-Einträge (`image:image`) für alle Galerie-Fotos. |
 | `assets/og-*.jpg`, `assets/showreel-poster.jpg` | Vorschaubilder 1200×630 für `og:image` (Start: Schallaburg, Unterseite: Stift Melk) und das Poster-Still (erstes Bild des Showreels) für `VideoObject.thumbnailUrl`. Werden von der Seite selbst nicht geladen. |
 | `.github/workflows/static.yml` | Deploy (s. u.). |
@@ -120,11 +125,10 @@ in `.form-status`), `.drone-canvas` (in `.drone-stage`, dazu Klasse `is-live`), 
   `3.2` usw.; nach `3.9` kommt `4.0`. Der Cache-Buster trägt dieselbe Zahl (`?v=3.0`).
   - Cache-Buster: `style.css?v=N`, `main.js?v=N` (im `<head>`).
   - Sichtbare Footer-Version: `<span class="footer-version">SCHNITT: ENDE | VN</span>` (Deploy-Marker für den Betreiber).
-  Bei **jeder** Änderung, die live geht, `N` in **allen vier** HTML-Dateien (`index.html`,
-  `fotografie/`, `impressum/`, `datenschutz/`) um 0.1 erhöhen — auch bei reinen HTML-Änderungen, damit
+  Bei **jeder** Änderung, die live geht, `N` in **allen sechs** HTML-Dateien (`index.html`,
+  `fotografie/`, `projekte/aurum-poechlarn/`, `links/`, `impressum/`, `datenschutz/`) um 0.1 erhöhen — auch bei reinen HTML-Änderungen, damit
   der sichtbare Marker mitwandert und Betreiber + Claude denselben Stand ablesen.
-  **Aktuell `N=5.6` (V5.6 / `v=5.6`).** Seit V4.4 sind es **fünf** HTML-Dateien, dazu
-  `projekte/aurum-poechlarn/index.html`.
+  **Aktuell `N=5.7` (V5.7 / `v=5.7`).**
 - Kommentare & Commit-/PR-Sprache: **Deutsch** (wie im bestehenden Code).
 - Neue Videos: echte 11-stellige YouTube-ID in `data-yt` eintragen, `DEINE_YOUTUBE_ID` ersetzen.
 
@@ -405,6 +409,23 @@ Begründungen hier. Ergänzen, wenn eine Entscheidung sonst nur aus dem Code ers
   die End-Card mit Öffnungszeiten ist weggeschnitten. Die Fotos vom Dreh mit Oskar im Bild haben
   bewusst kein ImageObject mit Urhebervermerk. **Kein Gewerbe:** beschreiben, was gemacht wurde, nichts
   anbieten. Die Essensfotos stehen in zwei Rastern, sonst wären sie am Desktop eine einzige kleine Reihe.
+- **Link-Seite `/links/` (seit V5.7):** Hauptziel ist „Schreib mir“, daher ist das der einzige rote
+  Button. Alle sechs Buttons müssen auch im kleineren Fenster der App-Browser ohne Scrollen sichtbar
+  sein (gemessen bis 390×664). Externe Links öffnen bewusst **im selben Tab** (kein `target="_blank"`),
+  weil neue Tabs in den Browsern von Instagram und TikTok hängen können. Portrait:
+  `oskar-knapp-portrait-klein-320.webp`, quadratischer Ausschnitt aus dem About-Portrait
+  (900×1200, Bereich 150/0 bis 750/600). `/#kontakt` landet mobil beim Formular, auch langsam und ohne
+  Scroll-Anchoring (Safari) nachgestellt.
+- **GoatCounter:** `assets/vendor/goatcounter.js` ist unverändert `public/count.js` aus
+  `github.com/arp242/goatcounter`, Tag v2.7.0. Selbst-Hosting laut Doku erlaubt, der Endpunkt
+  `/count` bleibt kompatibel. Eingebunden mit `defer` statt `async`: Das Skript bindet die Klicks sofort
+  beim Start, mit `async` könnten die Buttons noch fehlen. Klick-Namen: `links-schreiben`,
+  `links-website`, `links-aurum`, `links-youtube`, `links-instagram`, `links-tiktok`. `data-goatcounter-title`
+  ist nötig, sonst schickt das Skript das HTML des Buttons mit. Der E-Mail-Textlink wird nicht gezählt.
+  Derselbe Besucher zählt pro Name nur einmal in acht Stunden (beim Testen beachten). In GoatCounter
+  muss das Speichern einzelner Seitenaufrufe **aus** bleiben, sonst stimmt der Datenschutz-Absatz nicht.
+- **Favicon:** „OK“ in IBM Plex Mono 600, in Pfade umgewandelt, Größe 38 von 64 (vorher 28, bei 16 px
+  kaum lesbar). PNGs und ICO sind aus `favicon.svg` gerendert, bei Änderungen alle vier neu erzeugen.
 - **Showreel-`VideoObject`:** `contentUrl` ist die Datei im Repo, `thumbnailUrl` das Standbild
   `assets/showreel-poster.jpg` (erstes Bild, `ffmpeg -i assets/show_reel.mp4 -frames:v 1
   -map_metadata -1 -q:v 3`), `uploadDate` ist der erste Commit der Datei
@@ -487,7 +508,8 @@ die Propeller-Unschärfe), `GLTFLoader` und `MeshoptDecoder`.
 
 **Kommentar-Regel und Vendor-Dateien:** `assets/vendor/three-drohne.min.js` und
 `assets/vendor/anime.esm.min.js` behalten ihre Copyright-Hinweise (MIT verlangt sie). Die Regel
-„kein Kommentar" gilt für die fünf eigenen Dateien, nicht für diese fremden Dateien.
+„kein Kommentar" gilt für die eigenen Dateien, nicht für diese fremden Dateien. Dasselbe gilt für
+`assets/vendor/goatcounter.js` (ISC-Lizenz, Hinweis im Dateikopf).
 
 ---
 
@@ -500,6 +522,8 @@ Reine Doku-Änderungen an dieser Datei brauchen **keinen** Versions-Bump (der Fo
 nur die sichtbare Seite).
 
 ### Aktueller Stand (Stand 2026-12-30)
+- **V5.7 (2026-12-30): Favicon-Dateien, Link-Seite `/links/`, GoatCounter.** Details unter
+  „Code-Notizen“. Neuer Absatz „Klickzählung auf der Link-Seite“ in der Datenschutzerklärung.
 - **V5.6 (2026-12-30): Umzug von okmedia.at auf oskarknapp.at.** Alle absoluten Adressen (Canonical, OG,
   Schema-IDs, Sitemap, `robots.txt`, `llms.txt`, `CNAME`, Archiv-Blöcke 4 und 6) zeigen auf
   `https://oskarknapp.at/`. **Pfade und Dateinamen bleiben, wie sie sind**, sonst laufen die
@@ -559,7 +583,7 @@ nur die sichtbare Seite).
   Scroll-Fortschritt (Desktop), Klappe im Kontaktformular, neue Szene 03 Drohne mit 3D-Modell.
   Details unter „Code-Notizen" und „3D-Drohne". Sicherungspunkt vor dem Umbau: Git-Tag
   `vor-animationen` (auf `5501cac`, auch auf GitHub).
-- **Live-Version:** **V5.6** (`v=5.6`, s. o.). **Versionsschema seit V3.0:
+- **Live-Version:** **V5.7** (`v=5.7`, s. o.). **Versionsschema seit V3.0:
   Schritte von 0.1** (V2.9 → V3.0 → V3.1 …), s. „Konventionen". (Ablauf: … → V2.9 =
   E-Mail-Live-Prüfung → V3.0 = Texte + Pflichtfeld Nachricht → V3.1 = Szenenkopf einzeilig →
   V3.2 = Papierton fast weiß → V3.3 = Untertitel aus → V3.4 = Projekte-Szene ausgebaut →
@@ -578,7 +602,8 @@ nur die sichtbare Seite).
   V5.3 = blasse Striche unter den Kontaktlinks in Safari →
   V5.4 = Schaum-Satz bei Aurum neu →
   V5.5 = Aurum ohne den Satz zum Feinschliff →
-  V5.6 = Umzug auf oskarknapp.at.)
+  V5.6 = Umzug auf oskarknapp.at →
+  V5.7 = Favicon-Dateien, Link-Seite, GoatCounter.)
 - **⚠️ Projekte-Szene ist ausgebaut (seit V3.4, Datenschutz):** Die zwei Kurzfilme („Was kommt
   danach?" / Postcard-Challenge und ALLEIN) sind **nicht** auf der Seite, solange die
   Datenschutzvereinbarungen mit den beteiligten Personen nicht unterschrieben sind. Der komplette
@@ -657,6 +682,8 @@ nur die sichtbare Seite).
   (s. o.). Das frühere `<img fetchpriority="high">` gibt es dort nicht mehr.
 
 ### Offene Punkte (TODO)
+- **Linktree entfernen, sobald der Betreiber Linktree abschaltet (nicht vorher):** `sameAs` im
+  Person-Schema von `index.html` und die Zeile unter „Profile“ in `llms.txt`.
 - **Aurum:** Reels „Gemüse“ (ab 3.1.2027) und „Ein Teller entsteht“ (ab 10.1.2027) ergänzen, sobald
   sie auf Instagram online sind. Vorher nicht ins Repo legen, es ist öffentlich.
 - **Domain-Umzug (V5.6), offen beim Betreiber:** Nach dem Merge Custom Domain in den GitHub-Pages-
@@ -753,6 +780,11 @@ nur die sichtbare Seite).
   Playwright (kein `lavfi`, kein H.264-Decode/libvpx-Encode) → für Kompression/WebM/Poster **unbrauchbar**.
 
 ### Historie (neueste oben)
+- **2026-12-30 — Favicon-Dateien, Link-Seite, GoatCounter (V5.7):** `/favicon.ico` gab 404, das Icon war
+  nur als data:-URI eingebunden. Jetzt vier echte Dateien. Neue Seite `links/` als Ersatz für Linktree.
+  Geprüft bei 320 bis 1440 px: kein Überlauf, alle Links gehen auch mit geblocktem GoatCounter und ohne
+  JS, keine Cookies, bestehende Seiten bildgleich (außer Version und Datenschutz-Absatz). Merge erst nach
+  Freigabe (Betreiber-Vorgabe). Version 5.6 → 5.7. Branch `claude/links-seite-favicon`.
 - **2026-12-30 — Umzug auf oskarknapp.at (V5.6):** Alle Fundstellen von `https://okmedia.at/` und (nur noch
   im Archiv-Block 4) `https://oskar-knapp.github.io/Personal-Brand/` auf `https://oskarknapp.at/` umgestellt,
   Pfade und Dateinamen unverändert. `lastmod` aller fünf Seiten auf 2026-12-30. In `assets/og-image.png`
