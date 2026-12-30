@@ -8,7 +8,8 @@ Orientierung für Claude Code. Ziel: Struktur kennen, ohne alle Dateien neu zu s
 
 ## Was das ist
 Statische **Ein-Seiten-Portfolio-Website** (Oskar Knapp, Videograf und Fotograf aus Loosdorf) mit
-einer Unterseite `/fotografie/` (seit V4.1). Live: `okmedia.at`.
+einer Unterseite `/fotografie/` (seit V4.1). Live: `oskarknapp.at` (seit V5.6, vorher
+`okmedia.at`, das per 301 über redirect.pizza weiterleitet).
 Kein Framework, kein Build-Step, kein `package.json`. Reines HTML/CSS/Vanilla-JS.
 
 ## Stack & harte Regeln
@@ -122,7 +123,7 @@ in `.form-status`), `.drone-canvas` (in `.drone-stage`, dazu Klasse `is-live`), 
   Bei **jeder** Änderung, die live geht, `N` in **allen vier** HTML-Dateien (`index.html`,
   `fotografie/`, `impressum/`, `datenschutz/`) um 0.1 erhöhen — auch bei reinen HTML-Änderungen, damit
   der sichtbare Marker mitwandert und Betreiber + Claude denselben Stand ablesen.
-  **Aktuell `N=5.5` (V5.5 / `v=5.5`).** Seit V4.4 sind es **fünf** HTML-Dateien, dazu
+  **Aktuell `N=5.6` (V5.6 / `v=5.6`).** Seit V4.4 sind es **fünf** HTML-Dateien, dazu
   `projekte/aurum-poechlarn/index.html`.
 - Kommentare & Commit-/PR-Sprache: **Deutsch** (wie im bestehenden Code).
 - Neue Videos: echte 11-stellige YouTube-ID in `data-yt` eintragen, `DEINE_YOUTUBE_ID` ersetzen.
@@ -498,7 +499,12 @@ Erledigtes aus „Offene Punkte" streichen, neuen Eintrag in „Historie" (oben 
 Reine Doku-Änderungen an dieser Datei brauchen **keinen** Versions-Bump (der Footer-Marker betrifft
 nur die sichtbare Seite).
 
-### Aktueller Stand (Stand 2026-12-25)
+### Aktueller Stand (Stand 2026-12-30)
+- **V5.6 (2026-12-30): Umzug von okmedia.at auf oskarknapp.at.** Alle absoluten Adressen (Canonical, OG,
+  Schema-IDs, Sitemap, `robots.txt`, `llms.txt`, `CNAME`, Archiv-Blöcke 4 und 6) zeigen auf
+  `https://oskarknapp.at/`. **Pfade und Dateinamen bleiben, wie sie sind**, sonst laufen die
+  301-Weiterleitungen von okmedia.at (redirect.pizza, nimmt Unterseiten mit) ins Leere. Design, Texte und
+  die E-Mail `oskar.knapp@aon.at` unverändert.
 - **V5.3 (2026-12-25): blasse Striche unter den Kontaktlinks (Safari am Mac).** Vermutete Ursache: Beim
   Einblenden (`[data-animate]`, 32 px von unten) lässt Safari Reste der roten Unterstreichung stehen. Die
   Elemente laufen jetzt während der Animation auf einer eigenen Ebene (`will-change`), danach werden
@@ -553,7 +559,7 @@ nur die sichtbare Seite).
   Scroll-Fortschritt (Desktop), Klappe im Kontaktformular, neue Szene 03 Drohne mit 3D-Modell.
   Details unter „Code-Notizen" und „3D-Drohne". Sicherungspunkt vor dem Umbau: Git-Tag
   `vor-animationen` (auf `5501cac`, auch auf GitHub).
-- **Live-Version:** **V5.5** (`v=5.5`, s. o.). **Versionsschema seit V3.0:
+- **Live-Version:** **V5.6** (`v=5.6`, s. o.). **Versionsschema seit V3.0:
   Schritte von 0.1** (V2.9 → V3.0 → V3.1 …), s. „Konventionen". (Ablauf: … → V2.9 =
   E-Mail-Live-Prüfung → V3.0 = Texte + Pflichtfeld Nachricht → V3.1 = Szenenkopf einzeilig →
   V3.2 = Papierton fast weiß → V3.3 = Untertitel aus → V3.4 = Projekte-Szene ausgebaut →
@@ -571,7 +577,8 @@ nur die sichtbare Seite).
   V5.2 = Instagram-Icon korrigiert →
   V5.3 = blasse Striche unter den Kontaktlinks in Safari →
   V5.4 = Schaum-Satz bei Aurum neu →
-  V5.5 = Aurum ohne den Satz zum Feinschliff.)
+  V5.5 = Aurum ohne den Satz zum Feinschliff →
+  V5.6 = Umzug auf oskarknapp.at.)
 - **⚠️ Projekte-Szene ist ausgebaut (seit V3.4, Datenschutz):** Die zwei Kurzfilme („Was kommt
   danach?" / Postcard-Challenge und ALLEIN) sind **nicht** auf der Seite, solange die
   Datenschutzvereinbarungen mit den beteiligten Personen nicht unterschrieben sind. Der komplette
@@ -652,8 +659,13 @@ nur die sichtbare Seite).
 ### Offene Punkte (TODO)
 - **Aurum:** Reels „Gemüse“ (ab 3.1.2027) und „Ein Teller entsteht“ (ab 10.1.2027) ergänzen, sobald
   sie auf Instagram online sind. Vorher nicht ins Repo legen, es ist öffentlich.
-- **Nach V4.1 (Betreiber, außerhalb des Codes):** In der Search Console `https://okmedia.at/` und
-  `https://okmedia.at/fotografie/` per URL-Prüfung zur Indexierung einreichen, Sitemap neu
+- **Domain-Umzug (V5.6), offen beim Betreiber:** Nach dem Merge Custom Domain in den GitHub-Pages-
+  Einstellungen auf `oskarknapp.at` stellen und DNS umstellen (die `CNAME`-Datei allein bewirkt nichts,
+  s. „Domain-Einstellung GitHub Pages“), HTTPS erzwingen. Im Web3Forms-Konto prüfen, ob „Restrict to
+  Domain“ aktiv ist (Pro-Funktion): Falls ja, `oskarknapp.at` eintragen, sonst lehnt der Dienst das Formular
+  ab. Danach eine echte Testnachricht senden.
+- **Search Console nach dem Umzug (Betreiber):** `https://oskarknapp.at/` und
+  `https://oskarknapp.at/fotografie/` per URL-Prüfung zur Indexierung einreichen, Sitemap neu
   einreichen, Rich-Results-Test und Schema-Validator auf beiden URLs laufen lassen.
 - **Luftbild in der Drohnen-Szene: erledigt (V4.1)** mit `luftaufnahme-schallaburg` (gleiche Dateien
   wie in der Galerie, kein eigener `assets/drohne/luftbild.jpg`).
@@ -689,8 +701,8 @@ nur die sichtbare Seite).
   `www` und `http://` leiten auf `https://okmedia.at/` um. **Wichtig:** Bei Deploy per Workflow
   (`build_type: workflow`) zählt nur die Einstellung in GitHub, die `CNAME`-Datei im Repo wird
   ignoriert. Wer die Domain ändert, muss beides gleich halten.
-  **Noch offen (Betreiber):** In der Search Console für `https://okmedia.at/` die URL-Prüfung
-  laufen lassen und bei der Meldung „Seite mit Weiterleitung" die Validierung starten.
+  **Überholt seit V5.6:** Die Seite zieht auf `oskarknapp.at` um, s. „Domain-Umzug“ oben. Dieser Eintrag
+  beschreibt den alten Stand.
   **DNS (Stand 2026-11-12, per `dig`):** Apex hat die vier GitHub-A-Records, `www` hat **einen**
   CNAME auf `oskar-knapp.github.io.` (der frühere doppelte CNAME ist weg). Der zeigt noch auf den
   **alten** Account, das Repo liegt unter `oskarknapp-at`. Funktioniert trotzdem, weil GitHub nach
@@ -726,7 +738,7 @@ nur die sichtbare Seite).
   Filmstreifen an der Kamera (Auftrag: Strichzeichnung in Rot und Ink).
 
 ### Sandbox-Wissen (spart nächstes Mal Zeit)
-- **okmedia.at selbst ist aus der Sandbox nicht erreichbar** (Proxy blockt → `curl` gibt `000`).
+- **oskarknapp.at (und okmedia.at) ist aus der Sandbox nicht erreichbar** (Proxy blockt → `curl` gibt `000`).
   Live-Verifikation daher nur durch den Betreiber oder externe Tools (PageSpeed, Rich-Results-Test).
 - **Pillow mit WebP** installierbar via `pip3 install --break-system-packages Pillow` (WebP-Support ist da).
 - **Bild-Varianten-Konvention:** `assets/<name>-<breite>.webp` (480/960/voll), Original `assets/<name>.jpg`.
@@ -741,6 +753,13 @@ nur die sichtbare Seite).
   Playwright (kein `lavfi`, kein H.264-Decode/libvpx-Encode) → für Kompression/WebM/Poster **unbrauchbar**.
 
 ### Historie (neueste oben)
+- **2026-12-30 — Umzug auf oskarknapp.at (V5.6):** Alle Fundstellen von `https://okmedia.at/` und (nur noch
+  im Archiv-Block 4) `https://oskar-knapp.github.io/Personal-Brand/` auf `https://oskarknapp.at/` umgestellt,
+  Pfade und Dateinamen unverändert. `lastmod` aller fünf Seiten auf 2026-12-30. In `assets/og-image.png`
+  (nirgends eingebunden) stand die alte Domain fest im Bild, das Etikett ist neu gesetzt. Kontaktformular:
+  im Code keine Domain-Bindung und keine Weiterleitung nach dem Senden. Ältere Einträge hier nennen
+  weiter okmedia.at, weil sie den damaligen Stand beschreiben. Wegen des Risikos erst nach Freigabe
+  mergen (Ausnahme von „immer gleich mergen“). Version 5.5 → 5.6. Branch `claude/umzug-oskarknapp-at`.
 - **2026-12-25 — Aurum: Satz zum Feinschliff entfernt (V5.5):** Betreiberwunsch, im Abschnitt „Fertig“.
   Nicht wieder aufnehmen. Version 5.4 → 5.5.
 - **2026-12-25 — Aurum: Schaum-Satz neu (V5.4):** Der alte Satz klang laut Betreiber nach einem Fehler
@@ -1177,10 +1196,10 @@ Wieder in den `@graph` des JSON-LD in `index.html` einfügen (nach dem `Person`-
 ```json
 {
   "@type": "Service",
-  "@id": "https://oskar-knapp.github.io/Personal-Brand/#leistungen",
+  "@id": "https://oskarknapp.at/#leistungen",
   "serviceType": "Videoproduktion",
-  "provider": { "@id": "https://oskar-knapp.github.io/Personal-Brand/#oskar" },
-  "url": "https://oskar-knapp.github.io/Personal-Brand/",
+  "provider": { "@id": "https://oskarknapp.at/#oskar" },
+  "url": "https://oskarknapp.at/",
   "areaServed": [
     { "@type": "AdministrativeArea", "name": "Mostviertel" },
     { "@type": "AdministrativeArea", "name": "Niederösterreich" }
@@ -1197,7 +1216,7 @@ Wieder in den `@graph` des JSON-LD in `index.html` einfügen (nach dem `Person`-
 },
 {
   "@type": "FAQPage",
-  "@id": "https://oskar-knapp.github.io/Personal-Brand/#faq",
+  "@id": "https://oskarknapp.at/#faq",
   "mainEntity": [
     {
       "@type": "Question",
@@ -1383,26 +1402,26 @@ kein `[data-yt]` mehr.
 ```json
       {
         "@type": "VideoObject",
-        "@id": "https://okmedia.at/#video-was-kommt-danach",
+        "@id": "https://oskarknapp.at/#video-was-kommt-danach",
         "name": "Was kommt danach?",
         "uploadDate": "2026-05-01",
         "description": "Kurzfilm, Teamprojekt mit drei Klassenkollegen am SZ Ybbs. Sonderpreis der Jury in der Kategorie Clip, Postcard-Challenge 2025/26 der Diözese St. Pölten (Abteilung Schule), verliehen am 20. Mai 2026.",
-        "thumbnailUrl": "https://okmedia.at/assets/thumbnails/was-kommt-danach.jpg",
+        "thumbnailUrl": "https://oskarknapp.at/assets/thumbnails/was-kommt-danach.jpg",
         "contentUrl": "https://www.youtube.com/watch?v=5XbbUtZ45v0",
         "embedUrl": "https://www.youtube-nocookie.com/embed/5XbbUtZ45v0",
         "inLanguage": "de",
-        "creator": { "@id": "https://okmedia.at/#oskar" }
+        "creator": { "@id": "https://oskarknapp.at/#oskar" }
       },
       {
         "@type": "VideoObject",
-        "@id": "https://okmedia.at/#video-allein",
+        "@id": "https://oskarknapp.at/#video-allein",
         "name": "ALLEIN",
         "uploadDate": "2026-02-01",
         "description": "Kurzfilm-Drama über Mobbing. Drehbuch, Regie, Kamera und Schnitt: Oskar Knapp.",
-        "thumbnailUrl": "https://okmedia.at/assets/thumbnails/thumbnail_allein.jpg",
+        "thumbnailUrl": "https://oskarknapp.at/assets/thumbnails/thumbnail_allein.jpg",
         "contentUrl": "https://www.youtube.com/watch?v=QDq6b3w08eM",
         "embedUrl": "https://www.youtube-nocookie.com/embed/QDq6b3w08eM",
         "inLanguage": "de",
-        "creator": { "@id": "https://okmedia.at/#oskar" }
+        "creator": { "@id": "https://oskarknapp.at/#oskar" }
       }
 ```
