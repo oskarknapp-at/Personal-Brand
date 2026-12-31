@@ -1297,6 +1297,11 @@ body.menu-open { overflow: hidden; }
   white-space: nowrap;
 }
 
+.links-role--long {
+  font-size: min(0.77rem, 3.2vw);
+  letter-spacing: 0.04em;
+}
+
 .links-list {
   display: grid;
   gap: 0.6rem;
@@ -1326,6 +1331,14 @@ body.menu-open { overflow: hidden; }
   border-color: var(--red);
   background: var(--red);
   color: var(--paper);
+}
+
+.links-button--save {
+  min-height: 4rem;
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
 }
 
 .links-button:active {
