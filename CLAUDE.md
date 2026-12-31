@@ -47,6 +47,8 @@ Kein Framework, kein Build-Step, kein `package.json`. Reines HTML/CSS/Vanilla-JS
   2. **Sichtbare Footer-Version** `<span class="footer-version">SCHNITT: ENDE | VN</span>` — dient dem Betreiber als
      **Deploy-Marker**: Er sieht an der Live-Seite sofort, welche Version online ist, und kann
      bestätigen, dass sein Stand mit dem besprochenen übereinstimmt.
+  **Ausnahme `/kontakt/`:** Die Seite hat bewusst **keine** sichtbare Footer-Version, nur den Cache-Buster
+  `style.css?v=N`. Der muss dort trotzdem bei jedem Deploy mitgezogen werden.
   Beide Zahlen sind **immer identisch**. Wird das vergessen, sehen wiederkehrende Besucher die
   alte gecachte Version, und der Betreiber kann den Live-Stand nicht mehr verlässlich ablesen.
   Details unter „Konventionen".
@@ -121,10 +123,11 @@ in `.form-status`), `.drone-canvas` (in `.drone-stage`, dazu Klasse `is-live`), 
 `data-fill` (Galerie zeigt nur so viele Fotos, wie volle Reihen ergeben, seit V4.2).
 
 ## Design-Tokens (`:root` in style.css)
-`--paper #F6F5EE`, `--ink #14305A` (Navy, seit V5.9), `--red #E63321` (einzige Akzentfarbe im Layout),
+`--paper #F6F5EE`, `--ink #1C1B19` (Schrift und Linien), `--navy #14305A` (nur Flächen, seit V5.9), `--red #E63321` (einzige Akzentfarbe im Layout),
 `--night #050C18` (Grund der Großansicht und hinter den Videos, seit V5.9),
 `--green #2F6B46` (**nur** Statusfarbe der Formularprüfung, nie dekorativ), `--mono` (IBM Plex Mono),
 `--display` (Archivo), `--gutter` (Seitenränder). Rot sparsam einsetzen.
+**Regel (Betreiber, V5.9): Navy ist Fläche, nie Schrift.** Schrift, Outline-Name, Linien und Icons bleiben `--ink`.
 
 ## Konventionen
 - **Version `N` (JEDES MAL beim Deploy!):** Es gibt **eine** Versionszahl, die an drei Stellen pro
@@ -133,6 +136,7 @@ in `.form-status`), `.drone-canvas` (in `.drone-stage`, dazu Klasse `is-live`), 
   `3.2` usw.; nach `3.9` kommt `4.0`. Der Cache-Buster trägt dieselbe Zahl (`?v=3.0`).
   - Cache-Buster: `style.css?v=N`, `main.js?v=N` (im `<head>`).
   - Sichtbare Footer-Version: `<span class="footer-version">SCHNITT: ENDE | VN</span>` (Deploy-Marker für den Betreiber).
+    Fehlt bewusst auf `/kontakt/`, dort nur den Cache-Buster mitziehen.
   Bei **jeder** Änderung, die live geht, `N` in **allen sieben** HTML-Dateien (`index.html`,
   `fotografie/`, `projekte/aurum-poechlarn/`, `links/`, `kontakt/`, `impressum/`, `datenschutz/`) um 0.1 erhöhen — auch bei reinen HTML-Änderungen, damit
   der sichtbare Marker mitwandert und Betreiber + Claude denselben Stand ablesen.
@@ -436,8 +440,10 @@ Begründungen hier. Ergänzen, wenn eine Entscheidung sonst nur aus dem Code ers
   nicht immer). Kein `x-safari-https://`, das ist in Instagram unzuverlässig. „Schreib mir“, Website, Aurum und
   Instagram bleiben normale Links. Funktioniert der Umweg nicht mehr: `data-handoff` und `links.js` entfernen.
 - **Kontaktseite `/kontakt/` (seit V5.9):** Wer den QR-Code scannt, soll den Kontakt mit einem Tipp speichern.
-  Der rote Knopf ist bei 375×667 ohne Scrollen sichtbar. Er verlinkt die `.vcf` **ohne** `download`-Attribut,
-  damit iPhones direkt die Kontaktansicht öffnen. Seine Schrift ist Archivo 800 in 1,25 rem statt Mono: Papier auf Rot
+  Bei 375×667 ist die ganze Seite ohne Scrollen sichtbar. Unter dem roten Knopf steht eine Liste (`.kontakt-list`,
+  `.kontakt-row`) mit den echten Daten statt Rahmen-Buttons, jeder Link mit `aria-label` („Anrufen: …“).
+  Keine sichtbare Footer-Version (Ausnahme, s. „harte Regeln“). Der rote Knopf verlinkt die `.vcf` **ohne** `download`-Attribut,
+  damit iPhones direkt die Kontaktansicht öffnen. Seine Schrift ist Archivo 700 in 1,25 rem statt Mono, nicht in Großbuchstaben: Papier auf Rot
   hat nur 3,95:1, das reicht erst ab großer Schrift. Keine Klicks zählen, sonst muss die Datenschutzerklärung
   geändert werden. Keine Wohnadresse, weder auf der Seite noch in der vCard.
 - **vCard `kontakt/oskar-knapp.vcf`:** Version 3.0, UTF-8 ohne BOM, CRLF, Zeilen höchstens 75 Byte (Folgezeilen
@@ -445,10 +451,13 @@ Begründungen hier. Ergänzen, wenn eine Entscheidung sonst nur aus dem Code ers
   `X-SOCIALPROFILE` und als `item1.URL` mit `item1.X-ABLabel`. Foto: Ausschnitt 207/0 bis 687/480 aus
   `assets/oskar-knapp-portrait.jpg`, 400×400, JPEG q85, 22,5 KB. Ändern sich Nummer, E-Mail oder Instagram,
   Seite **und** vCard nachziehen. Bereits gespeicherte Kontakte aktualisieren sich nicht.
-- **Navy (seit V5.9):** `--night` ist so dunkel, damit der rote Bildzähler der Großansicht 4,5:1 erreicht.
+- **Navy (seit V5.9): Navy ist Fläche, nie Schrift.** `--navy` steht nur in `.hero-statement`, `.embed`,
+  `.project-link`, `.gallery-item`, `.gallery-more:hover` (gemeinsame Regel mit der ausgebauten `.journey-cta:hover`),
+  `.submit:hover` und `.links-button:hover`/`:active` (dort auch der Rahmen). Alles andere bleibt `--ink`.
+  `--night` ist so dunkel, damit der rote Bildzähler der Großansicht 4,5:1 erreicht.
   `::backdrop` trägt den Wert fest, weil ältere Browser dort keine Variablen aus `:root` kennen. Die Drohne
   bleibt neutral grau (echte Gerätefarbe, Standbild und 3D müssen gleich aussehen).
-  Kontraste: Navy/Papier 12,0:1, Grün/Papier 5,8:1, Rot/Papier 3,95:1.
+  Kontraste: Anthrazit/Papier 15,8:1, Papier auf Navy 12,0:1, Grün/Papier 5,8:1, Rot/Papier 3,95:1.
 - **GoatCounter:** `assets/vendor/goatcounter.js` ist unverändert `public/count.js` aus
   `github.com/arp242/goatcounter`, Tag v2.7.0. Konto: `oskarknapp.goatcounter.com`. Selbst-Hosting laut Doku erlaubt, der
   Endpunkt `/count` bleibt kompatibel. Eingebunden mit `async` als letzte Zeile vor `</body>`, auf allen Seiten gleich.
@@ -559,7 +568,7 @@ nur die sichtbare Seite).
 
 ### Aktueller Stand (Stand 2026-12-31)
 - **V5.9 (2026-12-31): Kontaktseite `/kontakt/` und Navy.** Neue Seite mit vCard für den QR-Code auf der
-  Visitenkarte, Schrift und dunkle Flächen von Schwarz auf Navy, Papierton `#F6F5EE`. Favicon und Fotos
+  Visitenkarte, dunkle Flächen in Navy (Schrift bleibt Anthrazit), Papierton `#F6F5EE`. Favicon und Fotos
   unverändert. Details unter „Code-Notizen“. Merge erst nach Freigabe durch den Betreiber.
 - **V5.8 (2026-12-30): Umweg aus dem Instagram-Browser** für YouTube und TikTok auf `/links/`. Vom Betreiber
   am 2026-12-30 getestet: Aus Instagram kommt man direkt zu YouTube und TikTok.
@@ -784,12 +793,6 @@ nur die sichtbare Seite).
   **alten** Account, das Repo liegt unter `oskarknapp-at`. Funktioniert trotzdem, weil GitHub nach
   Hostname zuordnet, sauberer wäre `oskarknapp-at.github.io.` (beim Registrar ändern, beim
   Domain-Umzug auf oskarknapp.at ohnehin fällig).
-- **Horizontaler Überlauf bei genau 320 px (klein, kosmetisch):** Bei 320 px Viewport ist
-  `document.scrollWidth` 343 px, die Seite lässt sich also ~23 px seitlich schieben. Ursache ist der
-  Hero-Schriftzug `.hero-name` (`font-stretch: 125%` macht die Glyphen breiter, als die
-  `clamp()`-Größe einkalkuliert). Betrifft nur sehr alte Geräte (iPhone SE 1. Gen); ab 360 px ist
-  nichts zu sehen. Fix wäre eine leicht kleinere Untergrenze im `clamp()` von `.hero-name`.
-  Bestand schon vor V3.1 (nachgeprüft), hat mit dem Szenenkopf nichts zu tun.
 - **Backlog:** optional AAAA-/IPv6-Records; Journey-Serie zu echtem Content-Hub ausbauen
   (pro Folge Seite/Anchor + VideoObject + Textzusammenfassung).
 
@@ -831,9 +834,12 @@ nur die sichtbare Seite).
 
 ### Historie (neueste oben)
 - **2026-12-31 — Kontaktseite und Navy (V5.9):** Betreiberwunsch für die gedruckte Visitenkarte. `kontakt/`
-  nach dem Vorbild von `links/`, neue Klassen nur `.links-role--long` und `.links-button--save`. Farben in eigenem
-  Commit. Die Startseite hatte als einzige kein `theme-color`, ist ergänzt. Geprüft: alle sieben Seiten bei 375, 768
-  und 1440 px ohne Überlauf, vCard mit `vobject` eingelesen. Adresse ohne Schrägstrich: GitHub Pages leitet bei
+  nach dem Vorbild von `links/`, neue Klassen `.links-role--long`, `.links-button--save`, `.kontakt-list`, `.kontakt-row`. Farben in eigenem
+  Commit. Die Startseite hatte als einzige kein `theme-color`, ist ergänzt. Erst war auch die Schrift Navy,
+  nach den Screenshots entschied der Betreiber: Navy nur als Fläche, dazu Liste statt Rahmen-Buttons auf
+  `/kontakt/`. Geprüft: alle sieben Seiten bei 320, 375, 768
+  und 1440 px ohne Überlauf, vCard mit `vobject` eingelesen. Der alte Punkt „Überlauf bei 320 px“ auf der
+  Startseite war nicht mehr messbar und ist aus den offenen Punkten gestrichen. Adresse ohne Schrägstrich: GitHub Pages leitet bei
   Ordnern per 301 weiter (an `/links` live geprüft). Version 5.8 → 5.9. Branch `claude/kontakt-navy`.
 - **2026-12-30 — Umweg aus dem Instagram-Browser (V5.8):** Betreiberwunsch, damit YouTube und TikTok aus
   Instagram heraus in der App landen können. Neue Datei `links/links.js`, Details unter „Code-Notizen“. In
