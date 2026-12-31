@@ -1413,9 +1413,9 @@ html:has(> .kontakt-page) { background: var(--navy); }
 .kontakt-top {
   position: fixed;
   inset: 0 0 auto;
-  height: 0.5rem;
+  z-index: 9999;
+  height: 0.75rem;
   background: var(--paper);
-  pointer-events: none;
 }
 
 .kontakt-page .links-main {

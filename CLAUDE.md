@@ -142,7 +142,7 @@ in `.form-status`), `.drone-canvas` (in `.drone-stage`, dazu Klasse `is-live`), 
   Bei **jeder** Änderung, die live geht, `N` in **allen sieben** HTML-Dateien (`index.html`,
   `fotografie/`, `projekte/aurum-poechlarn/`, `links/`, `kontakt/`, `impressum/`, `datenschutz/`) um 0.1 erhöhen — auch bei reinen HTML-Änderungen, damit
   der sichtbare Marker mitwandert und Betreiber + Claude denselben Stand ablesen.
-  **Aktuell `N=6.1` (V6.1 / `v=6.1`).**
+  **Aktuell `N=6.2` (V6.2 / `v=6.2`).**
 - Kommentare & Commit-/PR-Sprache: **Deutsch** (wie im bestehenden Code).
 - Neue Videos: echte 11-stellige YouTube-ID in `data-yt` eintragen, `DEINE_YOUTUBE_ID` ersetzen.
 
@@ -456,7 +456,11 @@ Begründungen hier. Ergänzen, wenn eine Entscheidung sonst nur aus dem Code ers
   Bei 320×568 braucht der Inhalt mehr Höhe als das Fenster, dort wird gescrollt (rund 64 px).
 - **Kontaktseite, Seitenhintergrund (seit V6.1):** `html` und `body` sind auf `/kontakt/` absichtlich Navy, sonst zeigt
   Safari am iPhone unter dem Navy-Teil hinter der Adressleiste einen hellen Streifen. Das helle Papier liegt deshalb auf
-  `.links-main` (volle Breite). `.kontakt-top` (fixiert, 0,5 rem) hält den Bereich hinter der Uhrzeit hell.
+  `.links-main` (volle Breite). `.kontakt-top` (fixiert) hält den Bereich hinter der Uhrzeit hell.
+  **Safari ab iOS 26 ignoriert `theme-color`.** Es nimmt die Hintergrundfarbe des obersten fixierten Elements am Rand, sonst
+  die von `body` (WebKit, `LocalFrameView::fixedContainerEdges`). Deshalb muss `.kontakt-top` **über** der
+  Körnung `body::after` liegen (`z-index: 9999` gegen 9998, sonst findet Safari nur die fast durchsichtige Körnung),
+  höher als 10 px sein (0,75 rem) und die volle Breite haben. Kein `pointer-events: none` setzen.
 - **vCard `kontakt/oskar-knapp.vcf`:** Version 3.0, UTF-8 ohne BOM, CRLF, Zeilen höchstens 75 Byte (Folgezeilen
   beginnen mit einem Leerzeichen). Nicht im Editor mit LF speichern. Instagram steht als
   `item1.URL` mit `item1.X-ABLabel` drin. `X-SOCIALPROFILE` ist seit V6.1 entfernt, weil es im iPhone-Kontakt ein
@@ -579,8 +583,10 @@ Reine Doku-Änderungen an dieser Datei brauchen **keinen** Versions-Bump (der Fo
 nur die sichtbare Seite).
 
 ### Aktueller Stand (Stand 2026-12-31)
+- **V6.2 (2026-12-31): Bereich hinter der Uhrzeit auf `/kontakt/` wieder hell.** Test am iPhone durch den Betreiber offen.
 - **V6.1 (2026-12-31): Korrekturen an `/kontakt/` fürs iPhone.** Navy bis unter die Safari-Leiste, leeres Feld
-  „instagram“ im Kontakt weg. Test am iPhone durch den Betreiber offen.
+  „instagram“ im Kontakt weg. Unten am iPhone bestätigt, oben war es
+  danach auch Navy (behoben in V6.2).
 - **V6.0 (2026-12-31): Navy auf `/kontakt/`.** Oben 38 % fast weiß, unten 62 % Navy, Knopf in Karminrot. Gilt nur für
   diese Seite. Live seit 2026-12-31 (PR #66).
 - **V5.9 (2026-12-31): Kontaktseite `/kontakt/` und Navy.** Neue Seite mit vCard für den QR-Code auf der
@@ -650,7 +656,7 @@ nur die sichtbare Seite).
   Scroll-Fortschritt (Desktop), Klappe im Kontaktformular, neue Szene 03 Drohne mit 3D-Modell.
   Details unter „Code-Notizen" und „3D-Drohne". Sicherungspunkt vor dem Umbau: Git-Tag
   `vor-animationen` (auf `5501cac`, auch auf GitHub).
-- **Live-Version:** **V6.1** (`v=6.1`, s. o.). **Versionsschema seit V3.0:
+- **Live-Version:** **V6.2** (`v=6.2`, s. o.). **Versionsschema seit V3.0:
   Schritte von 0.1** (V2.9 → V3.0 → V3.1 …), s. „Konventionen". (Ablauf: … → V2.9 =
   E-Mail-Live-Prüfung → V3.0 = Texte + Pflichtfeld Nachricht → V3.1 = Szenenkopf einzeilig →
   V3.2 = Papierton fast weiß → V3.3 = Untertitel aus → V3.4 = Projekte-Szene ausgebaut →
@@ -674,7 +680,8 @@ nur die sichtbare Seite).
   V5.8 = Umweg aus dem Instagram-Browser →
   V5.9 = Kontaktseite mit vCard, Navy →
   V6.0 = Navy auf der Kontaktseite →
-  V6.1 = Kontaktseite: Safari-Leiste, vCard ohne leeres Feld.)
+  V6.1 = Kontaktseite: Safari-Leiste, vCard ohne leeres Feld →
+  V6.2 = Kontaktseite: hinter der Uhrzeit hell.)
 - **⚠️ Projekte-Szene ist ausgebaut (seit V3.4, Datenschutz):** Die zwei Kurzfilme („Was kommt
   danach?" / Postcard-Challenge und ALLEIN) sind **nicht** auf der Seite, solange die
   Datenschutzvereinbarungen mit den beteiligten Personen nicht unterschrieben sind. Der komplette
@@ -851,6 +858,9 @@ nur die sichtbare Seite).
   Playwright (kein `lavfi`, kein H.264-Decode/libvpx-Encode) → für Kompression/WebM/Poster **unbrauchbar**.
 
 ### Historie (neueste oben)
+- **2026-12-31 — Kontaktseite: hinter der Uhrzeit hell (V6.2):** Seit V6.1 war am iPhone auch der Bereich hinter der Uhrzeit
+  Navy. Ursache im WebKit-Quellcode gefunden: `.kontakt-top` lag unter der Körnung und war mit 8 px zu flach. Details unter
+  „Code-Notizen“. Version 6.1 → 6.2. Branch `claude/kontakt-uhrzeit`.
 - **2026-12-31 — Kontaktseite: Safari-Leiste und vCard (V6.1):** Zwei Befunde des Betreibers am iPhone: heller Streifen
   unter dem Navy-Teil und leeres Feld „instagram“ im Kontakt. Details unter „Code-Notizen“. In Chromium bei 320, 375,
   390 und 1440 px mit V6.0 verglichen. Version 6.0 → 6.1. Branch `claude/kontakt-safari`.
