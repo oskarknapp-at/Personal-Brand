@@ -1405,15 +1405,28 @@ body.menu-open { overflow: hidden; }
 .kontakt-page {
   --paper: #FCFCFA;
   --red: #A62C37;
+  background: var(--navy);
+}
+
+html:has(> .kontakt-page) { background: var(--navy); }
+
+.kontakt-top {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 0.5rem;
   background: var(--paper);
+  pointer-events: none;
 }
 
 .kontakt-page .links-main {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  max-width: none;
   min-height: 38.2svh;
   padding-block: 1.5rem;
+  padding-inline: max(var(--gutter), calc(50% - 15rem + var(--gutter)));
+  background: var(--paper);
 }
 
 .kontakt-page .links-button--save { margin-top: 1.25rem; }
