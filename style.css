@@ -1402,6 +1402,63 @@ body.menu-open { overflow: hidden; }
   .kontakt-row:hover { color: var(--red); }
 }
 
+.kontakt-page {
+  --paper: #FCFCFA;
+  --red: #A62C37;
+  background: var(--paper);
+}
+
+.kontakt-page .links-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 38.2svh;
+  padding-block: 1.5rem;
+}
+
+.kontakt-page .links-button--save { margin-top: 1.25rem; }
+
+.kontakt-panel,
+.kontakt-page .links-footer {
+  max-width: none;
+  padding-inline: max(var(--gutter), calc(50% - 15rem + var(--gutter)));
+  background: var(--navy);
+  color: #FFFFFF;
+}
+
+.kontakt-panel {
+  flex: 1;
+  padding-block: 1rem;
+}
+
+.kontakt-page .kontakt-list { margin: 0; }
+
+.kontakt-page .kontakt-list li + li { border-top-color: rgb(255 255 255 / 0.18); }
+
+.kontakt-page .kontakt-row { text-underline-offset: 0.3em; }
+
+.kontakt-page .kontakt-row:active {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+@media (hover: hover) {
+  .kontakt-page .kontakt-row:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+  }
+}
+
+.kontakt-page .links-footer { border-top: 0; }
+
+.kontakt-page .links-footer a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.kontakt-panel a:focus-visible,
+.kontakt-page .links-footer a:focus-visible { outline-color: #FFFFFF; }
+
 .links-mail {
   display: flex;
   align-items: center;
