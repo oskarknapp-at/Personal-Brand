@@ -29,8 +29,9 @@
 }
 
 :root {
-  --paper: #FAF7F1;
-  --ink: #1C1B19;
+  --paper: #F6F5EE;
+  --ink: #14305A;
+  --night: #050C18;
   --red: #E63321;
   --green: #2F6B46;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -390,7 +391,7 @@ body.menu-open { overflow: hidden; }
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  background: #181714;
+  background: var(--night);
 }
 
 .hero-statement {
@@ -620,7 +621,7 @@ body.menu-open { overflow: hidden; }
   width: 100%;
   height: auto;
   aspect-ratio: 9 / 16;
-  background: #181714;
+  background: var(--night);
 }
 
 .case-reel-text {
@@ -1401,7 +1402,7 @@ html.is-locked { overflow: hidden; }
   margin: 0;
   padding: clamp(2.8rem, 6vw, 4rem) clamp(0.5rem, 5vw, 4.5rem);
   border: 0;
-  background: #181714;
+  background: var(--night);
   color: var(--paper);
   touch-action: pan-y pinch-zoom;
 }
@@ -1412,7 +1413,7 @@ html.is-locked { overflow: hidden; }
   justify-content: center;
 }
 
-.lightbox::backdrop { background: #181714; }
+.lightbox::backdrop { background: #050C18; }
 
 .lightbox-figure {
   margin: 0;
