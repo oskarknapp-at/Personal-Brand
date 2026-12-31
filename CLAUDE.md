@@ -152,7 +152,7 @@ in `.form-status`), `.drone-canvas` (in `.drone-stage`, dazu Klasse `is-live`), 
   Bei **jeder** Änderung, die live geht, `N` in **allen sieben** HTML-Dateien (`index.html`,
   `fotografie/`, `projekte/aurum-poechlarn/`, `links/`, `kontakt/`, `impressum/`, `datenschutz/`) um 0.1 erhöhen — auch bei reinen HTML-Änderungen, damit
   der sichtbare Marker mitwandert und Betreiber + Claude denselben Stand ablesen.
-  **Aktuell `N=6.3` (V6.3 / `v=6.3`).**
+  **Aktuell `N=6.4` (V6.4 / `v=6.4`).**
 - Kommentare & Commit-/PR-Sprache: **Deutsch** (wie im bestehenden Code).
 - Neue Videos: echte 11-stellige YouTube-ID in `data-yt` eintragen, `DEINE_YOUTUBE_ID` ersetzen.
 
@@ -391,6 +391,10 @@ Begründungen hier. Ergänzen, wenn eine Entscheidung sonst nur aus dem Code ers
   `.hero-role` („FILMEMACHER UND FOTOGRAF | LOOSDORF BEI MELK“). Sie ist nicht gesplittet und blendet mit
   `heroRest` ein. `aria-label` der H1: „Oskar Knapp, Filmemacher und Fotograf aus Loosdorf bei Melk“. Bis 420 px hat sie die
   engere Laufweite von `.links-role--long`, sonst stünde „MELK“ allein in einer zweiten Zeile (seit V6.3).
+- **Hero-Name unter 375 px (seit V6.4):** Dort gilt `font-size: calc(20vw - 11px)` statt der Untergrenze 4 rem. Das ergibt bei
+  375 px genau 64 px, also ohne Sprung zur normalen Größe, und bei 320 px 53 px. Reines `vw` wäre zu groß, weil der Seitenrand
+  dort fest 16 px bleibt. Der Versatz von KNAPP (`.hero-line--offset`) ist unverändert. Ohne die Regel brachen die einzelnen
+  `.char` mitten im Wort um, ohne Split ragte KNAPP 24 px hinaus.
 - **`.scene-kicker`:** Mono-Unterzeile zu einem großen Szenentitel. Auf der Startseite als eigene
   `<h3>` direkt nach `<h2>FOTOS</h2>` (negativer Abstand nach oben zieht sie unter den Titel), auf der
   Unterseite **innerhalb** der `<h1>` (dort trägt nur das innere `<span data-split>` den Split).
@@ -594,6 +598,8 @@ Reine Doku-Änderungen an dieser Datei brauchen **keinen** Versions-Bump (der Fo
 nur die sichtbare Seite).
 
 ### Aktueller Stand (Stand 2026-12-31)
+- **V6.4 (2026-12-31): Hero-Name auf schmalen Handys.** OSKAR und KNAPP stehen ab 320 px in je einer Zeile. Merge erst nach
+  Freigabe durch den Betreiber.
 - **V6.3 (2026-12-31): „Filmemacher und Fotograf | Loosdorf bei Melk“ statt „Videograf“ und „Mostviertel“ im sichtbaren
   Text.** In der SEO bleibt „Videograf“. Regel und Ausnahmen s. „harte Regeln“.
 - **V6.2 (2026-12-31): Bereich hinter der Uhrzeit auf `/kontakt/` wieder hell.** Test am iPhone durch den Betreiber offen.
@@ -669,7 +675,7 @@ nur die sichtbare Seite).
   Scroll-Fortschritt (Desktop), Klappe im Kontaktformular, neue Szene 03 Drohne mit 3D-Modell.
   Details unter „Code-Notizen" und „3D-Drohne". Sicherungspunkt vor dem Umbau: Git-Tag
   `vor-animationen` (auf `5501cac`, auch auf GitHub).
-- **Live-Version:** **V6.3** (`v=6.3`, s. o.). **Versionsschema seit V3.0:
+- **Live-Version:** **V6.4** (`v=6.4`, s. o.). **Versionsschema seit V3.0:
   Schritte von 0.1** (V2.9 → V3.0 → V3.1 …), s. „Konventionen". (Ablauf: … → V2.9 =
   E-Mail-Live-Prüfung → V3.0 = Texte + Pflichtfeld Nachricht → V3.1 = Szenenkopf einzeilig →
   V3.2 = Papierton fast weiß → V3.3 = Untertitel aus → V3.4 = Projekte-Szene ausgebaut →
@@ -695,7 +701,8 @@ nur die sichtbare Seite).
   V6.0 = Navy auf der Kontaktseite →
   V6.1 = Kontaktseite: Safari-Leiste, vCard ohne leeres Feld →
   V6.2 = Kontaktseite: hinter der Uhrzeit hell →
-  V6.3 = Filmemacher und Fotograf, Loosdorf bei Melk.)
+  V6.3 = Filmemacher und Fotograf, Loosdorf bei Melk →
+  V6.4 = Hero-Name auf schmalen Handys einzeilig.)
 - **⚠️ Projekte-Szene ist ausgebaut (seit V3.4, Datenschutz):** Die zwei Kurzfilme („Was kommt
   danach?" / Postcard-Challenge und ALLEIN) sind **nicht** auf der Seite, solange die
   Datenschutzvereinbarungen mit den beteiligten Personen nicht unterschrieben sind. Der komplette
@@ -774,9 +781,7 @@ nur die sichtbare Seite).
   (s. o.). Das frühere `<img fetchpriority="high">` gibt es dort nicht mehr.
 
 ### Offene Punkte (TODO)
-- **Schriftzug auf schmalen Handys:** Der große Name im Hero bricht mitten im Wort um: „KNAP / P“ bei 320 bis 360 px (viele
-  Android-Handys), „OSKA / R“ bei 320 px. Ab 375 px passt er. Bei 320 px mit
-  `prefers-reduced-motion` ist „KNAPP“ stattdessen rechts abgeschnitten. Kein seitliches Scrollen. War schon in V6.2 so.
+- **Schriftzug auf schmalen Handys: erledigt (V6.4)**, s. „Code-Notizen“, Hero-Name.
 - **Kontrast von kleinem Rot:** Rot auf Papier hat 3,95:1 (vor V5.9 4,04:1) und liegt damit unter 4,5:1.
   Betrifft Timecodes, `.project-meta`, `.scroll-hint`, Überschriften in Impressum und Datenschutz, Fehlermeldungen im Formular und
   die roten Knöpfe außer auf `/kontakt/`. Mit `#E63321` ist 4,5:1 auf keinem hellen Grund erreichbar
@@ -875,6 +880,9 @@ nur die sichtbare Seite).
   Playwright (kein `lavfi`, kein H.264-Decode/libvpx-Encode) → für Kompression/WebM/Poster **unbrauchbar**.
 
 ### Historie (neueste oben)
+- **2026-12-31 — Hero-Name auf schmalen Handys einzeilig (V6.4):** Betreiberwunsch. Geprüft bei 320, 340, 360 und 374 px, mit
+  und ohne Bewegung und ohne JS. Startseite bei 375, 390 und 1440 px sowie `/kontakt/` und `/links/` mit V6.3 verglichen.
+  Version 6.3 → 6.4. Branch `claude/hero-name-schmal`.
 - **2026-12-31 — Filmemacher und Fotograf, Loosdorf bei Melk (V6.3):** Betreiberwunsch, sichtbarer Text wie auf der
   Visitenkarte. Texte, Meta- und Schema-Daten auf allen Seiten angepasst, dazu eine kleine CSS-Regel für `.hero-role` bis
   420 px. Alle sieben Seiten bei 320, 375, 390, 430 und 1440 px mit V6.2 verglichen. Nach Freigabe der

@@ -360,6 +360,10 @@ body.menu-open { overflow: hidden; }
   pointer-events: none;
 }
 
+@media (max-width: 374.98px) {
+  .hero-name { font-size: calc(20vw - 11px); }
+}
+
 .hero-line { display: block; }
 
 .hero-role {
