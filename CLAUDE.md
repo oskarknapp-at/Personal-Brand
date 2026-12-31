@@ -598,8 +598,7 @@ Reine Doku-Änderungen an dieser Datei brauchen **keinen** Versions-Bump (der Fo
 nur die sichtbare Seite).
 
 ### Aktueller Stand (Stand 2026-12-31)
-- **V6.4 (2026-12-31): Hero-Name auf schmalen Handys.** OSKAR und KNAPP stehen ab 320 px in je einer Zeile. Merge erst nach
-  Freigabe durch den Betreiber.
+- **V6.4 (2026-12-31): Hero-Name auf schmalen Handys.** OSKAR und KNAPP stehen ab 320 px in je einer Zeile.
 - **V6.3 (2026-12-31): „Filmemacher und Fotograf | Loosdorf bei Melk“ statt „Videograf“ und „Mostviertel“ im sichtbaren
   Text.** In der SEO bleibt „Videograf“. Regel und Ausnahmen s. „harte Regeln“.
 - **V6.2 (2026-12-31): Bereich hinter der Uhrzeit auf `/kontakt/` wieder hell.** Test am iPhone durch den Betreiber offen.
