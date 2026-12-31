@@ -61,6 +61,10 @@ Kein Framework, kein Build-Step, kein `package.json`. Reines HTML/CSS/Vanilla-JS
   1. `.hero-statement`: „Ich bin Oskar. 16, Videograf aus Loosdorf.“ Damit steht das Suchwort auch sichtbar auf der Seite.
   2. `.drone-text`: „Drohnenaufnahmen aus dem Mostviertel und der Wachau …“ Die Aufnahmen sind von dort.
   `/kontakt/` hat auch in der Description „Filmemacher und Fotograf“, das bleibt so.
+- **⚠️ `/kontakt/` BLEIBT OPTISCH WIE IN V6.2 (PFLICHT, Betreiber, 2026-12-31):** Oben hell (`#FCFCFA`) mit Foto, Name und
+  rotem Knopf, darunter Navy `#14305A` bis ganz unten, `html` und `body` mit Navy als Hintergrund. **Navy als
+  Seitenhintergrund gibt es nur dort**, Startseite, `/links/` und alle anderen Seiten bleiben hell. Nach Änderungen an
+  `style.css` die Seite per Screenshot mit dem Live-Stand vergleichen.
 - **Kein Gewerbe angemeldet:** Es dürfen derzeit **keine kommerziellen Angebote** auf der Seite
   stehen — weder sichtbar noch als HTML-Kommentar noch in Meta-/Schema.org-Daten. Ausgebaute
   Inhalte stehen unten unter „Ausgeblendete Inhalte" und werden nach Gewerbeanmeldung reaktiviert.
