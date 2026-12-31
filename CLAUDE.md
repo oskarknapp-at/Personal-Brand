@@ -7,7 +7,7 @@ Orientierung für Claude Code. Ziel: Struktur kennen, ohne alle Dateien neu zu s
 > **Pflicht:** Diesen Abschnitt nach jeder erledigten Aufgabe aktualisieren.
 
 ## Was das ist
-Statische **Ein-Seiten-Portfolio-Website** (Oskar Knapp, Videograf und Fotograf aus Loosdorf) mit
+Statische **Ein-Seiten-Portfolio-Website** (Oskar Knapp, Filmemacher und Fotograf aus Loosdorf bei Melk) mit
 einer Unterseite `/fotografie/` (seit V4.1). Live: `oskarknapp.at` (seit V5.6, vorher
 `okmedia.at`, das per 301 über redirect.pizza weiterleitet).
 Kein Framework, kein Build-Step, kein `package.json`. Reines HTML/CSS/Vanilla-JS.
@@ -55,6 +55,16 @@ Kein Framework, kein Build-Step, kein `package.json`. Reines HTML/CSS/Vanilla-JS
 - **⚠️ `/kontakt/` NIE LÖSCHEN ODER UMBENENNEN (PFLICHT):** Die Adresse `https://oskarknapp.at/kontakt/`
   ist als QR-Code auf Visitenkarten **gedruckt** und darf nie gelöscht oder umbenannt werden. Auch keine
   Datei `kontakt.html` und keinen Ordner anlegen, der sie überdeckt. Bei einem Umbau muss sie weiter funktionieren.
+- **⚠️ BEZEICHNUNG UND ORT (PFLICHT, Betreiber, seit V6.3):** **Sichtbar** heißt es „Filmemacher und Fotograf | Loosdorf bei
+  Melk“, wie auf der Visitenkarte. **In der SEO** (Title, Description, OG, JSON-LD) heißt es „Videograf“ bzw. „Videograf und
+  Fotograf“, weil Leute danach suchen. „Mostviertel“ wird nicht mehr verwendet. **Zwei bewusste Ausnahmen auf der Startseite:**
+  1. `.hero-statement`: „Ich bin Oskar. 16, Videograf aus Loosdorf.“ Damit steht das Suchwort auch sichtbar auf der Seite.
+  2. `.drone-text`: „Drohnenaufnahmen aus dem Mostviertel und der Wachau …“ Die Aufnahmen sind von dort.
+  `/kontakt/` hat auch in der Description „Filmemacher und Fotograf“, das bleibt so.
+- **⚠️ `/kontakt/` BLEIBT OPTISCH WIE IN V6.2 (PFLICHT, Betreiber, 2026-12-31):** Oben hell (`#FCFCFA`) mit Foto, Name und
+  rotem Knopf, darunter Navy `#14305A` bis ganz unten, `html` und `body` mit Navy als Hintergrund. **Navy als
+  Seitenhintergrund gibt es nur dort**, Startseite, `/links/` und alle anderen Seiten bleiben hell. Nach Änderungen an
+  `style.css` die Seite per Screenshot mit dem Live-Stand vergleichen.
 - **Kein Gewerbe angemeldet:** Es dürfen derzeit **keine kommerziellen Angebote** auf der Seite
   stehen — weder sichtbar noch als HTML-Kommentar noch in Meta-/Schema.org-Daten. Ausgebaute
   Inhalte stehen unten unter „Ausgeblendete Inhalte" und werden nach Gewerbeanmeldung reaktiviert.
@@ -142,7 +152,7 @@ in `.form-status`), `.drone-canvas` (in `.drone-stage`, dazu Klasse `is-live`), 
   Bei **jeder** Änderung, die live geht, `N` in **allen sieben** HTML-Dateien (`index.html`,
   `fotografie/`, `projekte/aurum-poechlarn/`, `links/`, `kontakt/`, `impressum/`, `datenschutz/`) um 0.1 erhöhen — auch bei reinen HTML-Änderungen, damit
   der sichtbare Marker mitwandert und Betreiber + Claude denselben Stand ablesen.
-  **Aktuell `N=6.2` (V6.2 / `v=6.2`).**
+  **Aktuell `N=6.3` (V6.3 / `v=6.3`).**
 - Kommentare & Commit-/PR-Sprache: **Deutsch** (wie im bestehenden Code).
 - Neue Videos: echte 11-stellige YouTube-ID in `data-yt` eintragen, `DEINE_YOUTUBE_ID` ersetzen.
 
@@ -368,18 +378,19 @@ Begründungen hier. Ergänzen, wenn eine Entscheidung sonst nur aus dem Code ers
   und setzt die Einzelbuchstaben `aria-hidden` — **nicht** `aria-label` auf das Element (auf
   generischen `<span>` laut ARIA unzulässig, s. Historie V20).
 - **Lokale SEO, harte Grenze (seit V4.1):** Kein Gewerbe, also nur beschreiben, wer Oskar ist und was
-  er macht („Videograf und Fotograf aus Loosdorf im Mostviertel“), nie anbieten. Keine Wörter wie
+  er macht („Videograf und Fotograf aus Loosdorf bei Melk“), nie anbieten. Keine Wörter wie
   anbieten, buchen, Preis (außer dem Sonderpreis), Paket, Anfrage für Aufträge. Kein `LocalBusiness`-
   oder `Service`-Schema. **Ortsnamen immer so schreiben:** Loosdorf, Melk, „Loosdorf bei Melk“,
-  Mostviertel, Wachau, Niederösterreich, St. Pölten. Keine Abkürzungen (NÖ, Bez.).
+  Wachau, Niederösterreich, St. Pölten. Keine Abkürzungen (NÖ, Bez.).
 - **Preis überall im gleichen Wortlaut** (About, Schema `award`, `llms.txt`, laut Urkunde):
   „Sonderpreis der Jury in der Kategorie Clip, Postcard-Challenge 2025/26 der Diözese St. Pölten
   (Abteilung Schule), verliehen am 20. Mai 2026“. Teamprojekt „gemeinsam mit drei Klassenkollegen“,
   **keine Namen** der anderen. Quelle: Schulartikel (Link im About, `Person.subjectOf` als
   `NewsArticle`, `datePublished` 2026-05-29).
 - **H1 der Startseite:** Der große Schriftzug bleibt, darunter steht **in** der H1 die Mono-Zeile
-  `.hero-role` („VIDEOGRAF / LOOSDORF, MOSTVIERTEL“). Sie ist nicht gesplittet und blendet mit
-  `heroRest` ein. `aria-label` der H1: „Oskar Knapp, Videograf aus Loosdorf im Mostviertel“.
+  `.hero-role` („FILMEMACHER UND FOTOGRAF | LOOSDORF BEI MELK“). Sie ist nicht gesplittet und blendet mit
+  `heroRest` ein. `aria-label` der H1: „Oskar Knapp, Filmemacher und Fotograf aus Loosdorf bei Melk“. Bis 420 px hat sie die
+  engere Laufweite von `.links-role--long`, sonst stünde „MELK“ allein in einer zweiten Zeile (seit V6.3).
 - **`.scene-kicker`:** Mono-Unterzeile zu einem großen Szenentitel. Auf der Startseite als eigene
   `<h3>` direkt nach `<h2>FOTOS</h2>` (negativer Abstand nach oben zieht sie unter den Titel), auf der
   Unterseite **innerhalb** der `<h1>` (dort trägt nur das innere `<span data-split>` den Split).
@@ -583,6 +594,8 @@ Reine Doku-Änderungen an dieser Datei brauchen **keinen** Versions-Bump (der Fo
 nur die sichtbare Seite).
 
 ### Aktueller Stand (Stand 2026-12-31)
+- **V6.3 (2026-12-31): „Filmemacher und Fotograf | Loosdorf bei Melk“ statt „Videograf“ und „Mostviertel“ im sichtbaren
+  Text.** In der SEO bleibt „Videograf“. Regel und Ausnahmen s. „harte Regeln“.
 - **V6.2 (2026-12-31): Bereich hinter der Uhrzeit auf `/kontakt/` wieder hell.** Test am iPhone durch den Betreiber offen.
 - **V6.1 (2026-12-31): Korrekturen an `/kontakt/` fürs iPhone.** Navy bis unter die Safari-Leiste, leeres Feld
   „instagram“ im Kontakt weg. Unten am iPhone bestätigt, oben war es
@@ -656,7 +669,7 @@ nur die sichtbare Seite).
   Scroll-Fortschritt (Desktop), Klappe im Kontaktformular, neue Szene 03 Drohne mit 3D-Modell.
   Details unter „Code-Notizen" und „3D-Drohne". Sicherungspunkt vor dem Umbau: Git-Tag
   `vor-animationen` (auf `5501cac`, auch auf GitHub).
-- **Live-Version:** **V6.2** (`v=6.2`, s. o.). **Versionsschema seit V3.0:
+- **Live-Version:** **V6.3** (`v=6.3`, s. o.). **Versionsschema seit V3.0:
   Schritte von 0.1** (V2.9 → V3.0 → V3.1 …), s. „Konventionen". (Ablauf: … → V2.9 =
   E-Mail-Live-Prüfung → V3.0 = Texte + Pflichtfeld Nachricht → V3.1 = Szenenkopf einzeilig →
   V3.2 = Papierton fast weiß → V3.3 = Untertitel aus → V3.4 = Projekte-Szene ausgebaut →
@@ -681,7 +694,8 @@ nur die sichtbare Seite).
   V5.9 = Kontaktseite mit vCard, Navy →
   V6.0 = Navy auf der Kontaktseite →
   V6.1 = Kontaktseite: Safari-Leiste, vCard ohne leeres Feld →
-  V6.2 = Kontaktseite: hinter der Uhrzeit hell.)
+  V6.2 = Kontaktseite: hinter der Uhrzeit hell →
+  V6.3 = Filmemacher und Fotograf, Loosdorf bei Melk.)
 - **⚠️ Projekte-Szene ist ausgebaut (seit V3.4, Datenschutz):** Die zwei Kurzfilme („Was kommt
   danach?" / Postcard-Challenge und ALLEIN) sind **nicht** auf der Seite, solange die
   Datenschutzvereinbarungen mit den beteiligten Personen nicht unterschrieben sind. Der komplette
@@ -760,6 +774,9 @@ nur die sichtbare Seite).
   (s. o.). Das frühere `<img fetchpriority="high">` gibt es dort nicht mehr.
 
 ### Offene Punkte (TODO)
+- **Schriftzug auf schmalen Handys:** Der große Name im Hero bricht mitten im Wort um: „KNAP / P“ bei 320 bis 360 px (viele
+  Android-Handys), „OSKA / R“ bei 320 px. Ab 375 px passt er. Bei 320 px mit
+  `prefers-reduced-motion` ist „KNAPP“ stattdessen rechts abgeschnitten. Kein seitliches Scrollen. War schon in V6.2 so.
 - **Kontrast von kleinem Rot:** Rot auf Papier hat 3,95:1 (vor V5.9 4,04:1) und liegt damit unter 4,5:1.
   Betrifft Timecodes, `.project-meta`, `.scroll-hint`, Überschriften in Impressum und Datenschutz, Fehlermeldungen im Formular und
   die roten Knöpfe außer auf `/kontakt/`. Mit `#E63321` ist 4,5:1 auf keinem hellen Grund erreichbar
@@ -858,6 +875,10 @@ nur die sichtbare Seite).
   Playwright (kein `lavfi`, kein H.264-Decode/libvpx-Encode) → für Kompression/WebM/Poster **unbrauchbar**.
 
 ### Historie (neueste oben)
+- **2026-12-31 — Filmemacher und Fotograf, Loosdorf bei Melk (V6.3):** Betreiberwunsch, sichtbarer Text wie auf der
+  Visitenkarte. Texte, Meta- und Schema-Daten auf allen Seiten angepasst, dazu eine kleine CSS-Regel für `.hero-role` bis
+  420 px. Alle sieben Seiten bei 320, 375, 390, 430 und 1440 px mit V6.2 verglichen. Nach Freigabe der
+  Screenshots auch die Description im Impressum und `llms.txt` umgestellt, dann gemergt. Version 6.2 → 6.3. Branch `claude/filmemacher-loosdorf`.
 - **2026-12-31 — Kontaktseite: hinter der Uhrzeit hell (V6.2):** Seit V6.1 war am iPhone auch der Bereich hinter der Uhrzeit
   Navy. Ursache im WebKit-Quellcode gefunden: `.kontakt-top` lag unter der Körnung und war mit 8 px zu flach. Details unter
   „Code-Notizen“. Version 6.1 → 6.2. Branch `claude/kontakt-uhrzeit`.
