@@ -772,7 +772,8 @@ nur die sichtbare Seite).
 ### Offene Punkte (TODO)
 - **Alte Bezeichnung (V6.3), Entscheidung beim Betreiber:** „Mostviertel“ steht noch in der `meta description` von
   `impressum/index.html` und zweimal in `llms.txt` Zeile 3.
-- **Schriftzug bei 320 px (iPhone SE 1. Gen):** Der große Name im Hero bricht mitten im Wort um („OSKA / R“, „KNAP / P“), mit
+- **Schriftzug auf schmalen Handys:** Der große Name im Hero bricht mitten im Wort um: „KNAP / P“ bei 320 bis 360 px (viele
+  Android-Handys), „OSKA / R“ bei 320 px. Ab 375 px passt er. Bei 320 px mit
   `prefers-reduced-motion` ist „KNAPP“ stattdessen rechts abgeschnitten. Kein seitliches Scrollen. War schon in V6.2 so.
 - **Kontrast von kleinem Rot:** Rot auf Papier hat 3,95:1 (vor V5.9 4,04:1) und liegt damit unter 4,5:1.
   Betrifft Timecodes, `.project-meta`, `.scroll-hint`, Überschriften in Impressum und Datenschutz, Fehlermeldungen im Formular und
