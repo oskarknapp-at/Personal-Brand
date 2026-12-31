@@ -770,8 +770,6 @@ nur die sichtbare Seite).
   (s. o.). Das frühere `<img fetchpriority="high">` gibt es dort nicht mehr.
 
 ### Offene Punkte (TODO)
-- **Alte Bezeichnung (V6.3), Entscheidung beim Betreiber:** „Mostviertel“ steht noch in der `meta description` von
-  `impressum/index.html` und zweimal in `llms.txt` Zeile 3.
 - **Schriftzug auf schmalen Handys:** Der große Name im Hero bricht mitten im Wort um: „KNAP / P“ bei 320 bis 360 px (viele
   Android-Handys), „OSKA / R“ bei 320 px. Ab 375 px passt er. Bei 320 px mit
   `prefers-reduced-motion` ist „KNAPP“ stattdessen rechts abgeschnitten. Kein seitliches Scrollen. War schon in V6.2 so.
@@ -875,8 +873,8 @@ nur die sichtbare Seite).
 ### Historie (neueste oben)
 - **2026-12-31 — Filmemacher und Fotograf, Loosdorf bei Melk (V6.3):** Betreiberwunsch, sichtbarer Text wie auf der
   Visitenkarte. Texte, Meta- und Schema-Daten auf allen Seiten angepasst, dazu eine kleine CSS-Regel für `.hero-role` bis
-  420 px. Alle sieben Seiten bei 320, 375, 390, 430 und 1440 px mit V6.2 verglichen. Merge erst nach Freigabe der
-  Screenshots (Betreiber-Vorgabe). Version 6.2 → 6.3. Branch `claude/filmemacher-loosdorf`.
+  420 px. Alle sieben Seiten bei 320, 375, 390, 430 und 1440 px mit V6.2 verglichen. Nach Freigabe der
+  Screenshots auch die Description im Impressum und `llms.txt` umgestellt, dann gemergt. Version 6.2 → 6.3. Branch `claude/filmemacher-loosdorf`.
 - **2026-12-31 — Kontaktseite: hinter der Uhrzeit hell (V6.2):** Seit V6.1 war am iPhone auch der Bereich hinter der Uhrzeit
   Navy. Ursache im WebKit-Quellcode gefunden: `.kontakt-top` lag unter der Körnung und war mit 8 px zu flach. Details unter
   „Code-Notizen“. Version 6.1 → 6.2. Branch `claude/kontakt-uhrzeit`.
