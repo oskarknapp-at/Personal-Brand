@@ -128,6 +128,8 @@ in `.form-status`), `.drone-canvas` (in `.drone-stage`, dazu Klasse `is-live`), 
 `--green #2F6B46` (**nur** Statusfarbe der Formularprüfung, nie dekorativ), `--mono` (IBM Plex Mono),
 `--display` (Archivo), `--gutter` (Seitenränder). Rot sparsam einsetzen.
 **Regel (Betreiber, V5.9): Navy ist Fläche, nie Schrift.** Schrift, Outline-Name, Linien und Icons bleiben `--ink`.
+**Schrift auf Navy ist immer weiß.**
+**Nur auf `/kontakt/` (seit V6.0):** `.kontakt-page` überschreibt `--paper` mit `#FCFCFA` und `--red` mit `#A62C37`. Alle anderen Seiten behalten die Werte aus `:root`.
 
 ## Konventionen
 - **Version `N` (JEDES MAL beim Deploy!):** Es gibt **eine** Versionszahl, die an drei Stellen pro
@@ -140,7 +142,7 @@ in `.form-status`), `.drone-canvas` (in `.drone-stage`, dazu Klasse `is-live`), 
   Bei **jeder** Änderung, die live geht, `N` in **allen sieben** HTML-Dateien (`index.html`,
   `fotografie/`, `projekte/aurum-poechlarn/`, `links/`, `kontakt/`, `impressum/`, `datenschutz/`) um 0.1 erhöhen — auch bei reinen HTML-Änderungen, damit
   der sichtbare Marker mitwandert und Betreiber + Claude denselben Stand ablesen.
-  **Aktuell `N=5.9` (V5.9 / `v=5.9`).**
+  **Aktuell `N=6.0` (V6.0 / `v=6.0`).**
 - Kommentare & Commit-/PR-Sprache: **Deutsch** (wie im bestehenden Code).
 - Neue Videos: echte 11-stellige YouTube-ID in `data-yt` eintragen, `DEINE_YOUTUBE_ID` ersetzen.
 
@@ -446,6 +448,12 @@ Begründungen hier. Ergänzen, wenn eine Entscheidung sonst nur aus dem Code ers
   damit iPhones direkt die Kontaktansicht öffnen. Seine Schrift ist Archivo 700 in 1,25 rem statt Mono, nicht in Großbuchstaben: Papier auf Rot
   hat nur 3,95:1, das reicht erst ab großer Schrift. Keine Klicks zählen, sonst muss die Datenschutzerklärung
   geändert werden. Keine Wohnadresse, weder auf der Seite noch in der vCard.
+- **Kontaktseite, Aufteilung und Farben (seit V6.0):** Goldener Schnitt wie auf der Visitenkarte. Oben 38,2 % fast weiß
+  (`.links-main`, `min-height: 38.2svh`) mit Foto, Name und Knopf, unten 61,8 % Navy (`.kontakt-panel` und Footer) mit der
+  Liste in Weiß. `.kontakt-page` überschreibt `--paper` und `--red` nur für diese Seite, auch `theme-color` ist dort `#FCFCFA`.
+  Karminrot `#A62C37` stammt aus Sanzo Wadas Kombination 245 (mit Dark Tyrian Blue, fast gleich wie das Navy der Website).
+  Der Fokusrahmen ist auf Navy weiß, Karminrot hätte dort nur 1,9:1. Kontraste: Weiß/Navy 13,1:1, Papier/Karminrot 6,7:1.
+  Bei 320×568 braucht der Inhalt mehr Höhe als das Fenster, dort wird gescrollt (rund 64 px).
 - **vCard `kontakt/oskar-knapp.vcf`:** Version 3.0, UTF-8 ohne BOM, CRLF, Zeilen höchstens 75 Byte (Folgezeilen
   beginnen mit einem Leerzeichen). Nicht im Editor mit LF speichern. Instagram steht doppelt drin: als
   `X-SOCIALPROFILE` und als `item1.URL` mit `item1.X-ABLabel`. Foto: Ausschnitt 207/0 bis 687/480 aus
@@ -567,9 +575,11 @@ Reine Doku-Änderungen an dieser Datei brauchen **keinen** Versions-Bump (der Fo
 nur die sichtbare Seite).
 
 ### Aktueller Stand (Stand 2026-12-31)
+- **V6.0 (2026-12-31): Navy auf `/kontakt/`.** Oben 38 % fast weiß, unten 62 % Navy, Knopf in Karminrot. Gilt nur für
+  diese Seite. Merge erst nach Freigabe durch den Betreiber.
 - **V5.9 (2026-12-31): Kontaktseite `/kontakt/` und Navy.** Neue Seite mit vCard für den QR-Code auf der
   Visitenkarte, dunkle Flächen in Navy (Schrift bleibt Anthrazit), Papierton `#F6F5EE`. Favicon und Fotos
-  unverändert. Details unter „Code-Notizen“. Merge erst nach Freigabe durch den Betreiber.
+  unverändert. Details unter „Code-Notizen“. Live seit 2026-12-31 (PR #65).
 - **V5.8 (2026-12-30): Umweg aus dem Instagram-Browser** für YouTube und TikTok auf `/links/`. Vom Betreiber
   am 2026-12-30 getestet: Aus Instagram kommt man direkt zu YouTube und TikTok.
 - **V5.7 (2026-12-30): Favicon-Dateien, Link-Seite `/links/`, GoatCounter.** Details unter
@@ -634,7 +644,7 @@ nur die sichtbare Seite).
   Scroll-Fortschritt (Desktop), Klappe im Kontaktformular, neue Szene 03 Drohne mit 3D-Modell.
   Details unter „Code-Notizen" und „3D-Drohne". Sicherungspunkt vor dem Umbau: Git-Tag
   `vor-animationen` (auf `5501cac`, auch auf GitHub).
-- **Live-Version:** **V5.9** (`v=5.9`, s. o., sobald gemergt, davor V5.8). **Versionsschema seit V3.0:
+- **Live-Version:** **V6.0** (`v=6.0`, s. o., sobald gemergt, davor V5.9). **Versionsschema seit V3.0:
   Schritte von 0.1** (V2.9 → V3.0 → V3.1 …), s. „Konventionen". (Ablauf: … → V2.9 =
   E-Mail-Live-Prüfung → V3.0 = Texte + Pflichtfeld Nachricht → V3.1 = Szenenkopf einzeilig →
   V3.2 = Papierton fast weiß → V3.3 = Untertitel aus → V3.4 = Projekte-Szene ausgebaut →
@@ -656,7 +666,8 @@ nur die sichtbare Seite).
   V5.6 = Umzug auf oskarknapp.at →
   V5.7 = Favicon-Dateien, Link-Seite, GoatCounter →
   V5.8 = Umweg aus dem Instagram-Browser →
-  V5.9 = Kontaktseite mit vCard, Navy.)
+  V5.9 = Kontaktseite mit vCard, Navy →
+  V6.0 = Navy auf der Kontaktseite.)
 - **⚠️ Projekte-Szene ist ausgebaut (seit V3.4, Datenschutz):** Die zwei Kurzfilme („Was kommt
   danach?" / Postcard-Challenge und ALLEIN) sind **nicht** auf der Seite, solange die
   Datenschutzvereinbarungen mit den beteiligten Personen nicht unterschrieben sind. Der komplette
@@ -739,7 +750,7 @@ nur die sichtbare Seite).
   Betrifft Timecodes, `.project-meta`, `.scroll-hint`, Überschriften in Impressum und Datenschutz, Fehlermeldungen im Formular und
   die roten Knöpfe außer auf `/kontakt/`. Mit `#E63321` ist 4,5:1 auf keinem hellen Grund erreichbar
   (auf Weiß 4,32:1). Entscheidung beim Betreiber.
-- **vCard am echten Handy testen (nach dem Merge):** iPhone und Android, Kontakt speichern, Foto und Instagram prüfen.
+- **vCard am echten Handy testen (V5.9 ist live):** iPhone und Android, Kontakt speichern, Foto und Instagram prüfen.
 - **Linktree entfernen, sobald der Betreiber Linktree abschaltet (nicht vorher):** `sameAs` im
   Person-Schema von `index.html` und die Zeile unter „Profile“ in `llms.txt`.
 - **Aurum:** Reels „Gemüse“ (ab 3.1.2027) und „Ein Teller entsteht“ (ab 10.1.2027) ergänzen, sobald
@@ -833,6 +844,10 @@ nur die sichtbare Seite).
   Playwright (kein `lavfi`, kein H.264-Decode/libvpx-Encode) → für Kompression/WebM/Poster **unbrauchbar**.
 
 ### Historie (neueste oben)
+- **2026-12-31 — Navy auf der Kontaktseite (V6.0):** Betreiberwunsch, Goldener Schnitt wie auf der Visitenkarte. Der Knopf
+  steht jetzt in `<main>`, die Liste in `<nav class="kontakt-panel">`. Geprüft bei 375×667, 390×844 und 1440×900: Navy-Teil
+  61,8 %, kein Scrollen, bei 320 px kein seitlicher Überlauf, `/links/` weiter mit `#E63321`. Version 5.9 → 6.0.
+  Branch `claude/kontakt-panel`.
 - **2026-12-31 — Kontaktseite und Navy (V5.9):** Betreiberwunsch für die gedruckte Visitenkarte. `kontakt/`
   nach dem Vorbild von `links/`, neue Klassen `.links-role--long`, `.links-button--save`, `.kontakt-list`, `.kontakt-row`. Farben in eigenem
   Commit. Die Startseite hatte als einzige kein `theme-color`, ist ergänzt. Erst war auch die Schrift Navy,
