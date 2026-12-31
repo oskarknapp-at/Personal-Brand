@@ -374,6 +374,13 @@ body.menu-open { overflow: hidden; }
   color: var(--ink);
 }
 
+@media (max-width: 420px) {
+  .hero-role {
+    font-size: min(0.72rem, 3.1vw);
+    letter-spacing: 0.04em;
+  }
+}
+
 .hero-line--offset {
   margin-left: clamp(2rem, 12vw, 12rem);
   color: transparent;
